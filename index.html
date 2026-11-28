@@ -1,0 +1,1349 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lance ta Startup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: bandeau utilitaire, marque + recherche, barre de menu bleue à dropdowns, hero clair avec 4 disques colorés, sections en bandes alternées, deux outils (diagnostic, calculateur), bascule FR/AR en RTL. */
+:root {
+  --bg: #F6F9FF;
+  --bg2: #E9F0FF;
+  --surface: #FFFFFF;
+  --fg: #17203D;
+  --muted: #55608A;
+  --line: #DAE3F6;
+  --menu: #2457F5;
+  --on-menu: #FFFFFF;
+  --link: #1A43C9;
+  --fill: #2457F5;
+  --on-fill: #FFFFFF;
+  --accent: #FFB020;
+  --on-accent: #1B2540;
+  --c1: #FFB020; --on1: #1B2540;
+  --c2: #2457F5; --on2: #FFFFFF;
+  --c3: #19C3A6; --on3: #07261F;
+  --c4: #FF7A66; --on4: #3A0F08;
+  --b1: #2457F5; --b2: #0B8A87; --b3: #6D3FD6; --b4: #D9480F; --b5: #9A6700; --b6: #C2255C; --on-b: #FFFFFF;
+  --ok: #17703A; --ok-bg: #E2F6EA;
+  --warn: #7A4B00; --warn-bg: #FFF1D3;
+  --bad: #A32020; --bad-bg: #FDE8E8;
+  --shadow: 0 8px 24px rgba(36, 87, 245, 0.09);
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1230; --bg2: #121A42; --surface: #172048; --fg: #EAF0FF; --muted: #A5B1DA; --line: #2B3768;
+    --menu: #1B3CB8; --link: #9DB6FF; --fill: #7C9DFF; --on-fill: #0B1230;
+    --b1: #7C9DFF; --b2: #4CD0CB; --b3: #B7A0FF; --b4: #FF9E73; --b5: #F0C45A; --b6: #FF8FB5; --on-b: #0B1230;
+    --ok: #7BD89B; --ok-bg: #12301D; --warn: #F0D18A; --warn-bg: #2B2210; --bad: #F5A0A0; --bad-bg: #351616;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1230; --bg2: #121A42; --surface: #172048; --fg: #EAF0FF; --muted: #A5B1DA; --line: #2B3768;
+  --menu: #1B3CB8; --link: #9DB6FF; --fill: #7C9DFF; --on-fill: #0B1230;
+  --b1: #7C9DFF; --b2: #4CD0CB; --b3: #B7A0FF; --b4: #FF9E73; --b5: #F0C45A; --b6: #FF8FB5; --on-b: #0B1230;
+  --ok: #7BD89B; --ok-bg: #12301D; --warn: #F0D18A; --warn-bg: #2B2210; --bad: #F5A0A0; --bad-bg: #351616;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+:root[lang="ar"] { --font-display: "Cairo", "Segoe UI", Tahoma, sans-serif; --font-body: "Cairo", "Segoe UI", Tahoma, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.65; }
+.in { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 600; margin: 24px 0 8px; }
+p { margin: 0 0 10px; max-width: 72ch; }
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+ul.bul { margin: 8px 0 0; padding-inline-start: 20px; }
+ul.bul li { margin-bottom: 3px; }
+
+/* Bandeau utilitaire */
+.util { background: var(--surface); border-bottom: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); }
+.util .in { display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: space-between; align-items: center; padding-block: 7px; }
+.util a, .util button { color: var(--muted); text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+.util a:hover, .util button:hover { color: var(--link); text-decoration: underline; }
+.util nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.langbtn { border: 1.5px solid var(--line) !important; border-radius: 999px; padding: 3px 14px !important; font-weight: 600 !important; color: var(--link) !important; background: var(--bg) !important; }
+
+/* Marque + recherche */
+.brandbar { background: var(--surface); }
+.brandbar .in { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; padding-block: 18px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--fg); }
+.logo svg { width: 54px; height: 54px; flex: none; }
+.logo b { font: 700 1.55rem var(--font-display); letter-spacing: -0.01em; display: block; line-height: 1.1; }
+.logo small { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 2px; }
+.search { position: relative; flex: 0 1 340px; min-width: 220px; }
+.search input { width: 100%; font: inherit; font-size: 0.95rem; padding: 11px 16px; padding-inline-start: 42px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); }
+.search svg { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+.results { position: absolute; z-index: 40; top: calc(100% + 6px); inset-inline: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px; list-style: none; margin: 0; }
+.results[hidden] { display: none; }
+.results a { display: block; padding: 9px 12px; border-radius: 8px; text-decoration: none; color: var(--fg); font-size: 0.93rem; }
+.results a:hover, .results a:focus-visible { background: var(--bg2); color: var(--link); }
+.results .none { padding: 10px 12px; color: var(--muted); font-size: 0.9rem; }
+
+/* Menu */
+.menubar { background: var(--menu); color: var(--on-menu); position: relative; z-index: 30; }
+.menubar .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
+.menu > li { position: relative; }
+.menu > li > a, .menu > li > button {
+  display: flex; align-items: center; gap: 6px; height: 60px; padding: 0 12px; background: none; border: 0; color: inherit;
+  font: 600 0.82rem var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+:root[lang="ar"] .menu > li > a, :root[lang="ar"] .menu > li > button { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+.menu > li > a:hover, .menu > li > button:hover { background: rgba(255,255,255,0.14); }
+.menu svg.chev { width: 12px; height: 12px; }
+.dd { display: none; position: absolute; top: 100%; inset-inline-start: 0; min-width: 280px; list-style: none; margin: 0; padding: 8px 0; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 0 0 12px 12px; box-shadow: 0 14px 30px rgba(15, 30, 90, 0.2); }
+.dd a { display: block; padding: 10px 20px; color: var(--fg); text-decoration: none; font-size: 0.95rem; }
+.dd a:hover { background: var(--bg2); color: var(--link); }
+li.open > .dd { display: block; }
+@media (hover: hover) and (min-width: 1161px) { .menu > li:hover > .dd { display: block; } }
+.cta { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; background: var(--accent); color: var(--on-accent); text-decoration: none; font: 700 0.95rem var(--font-display); padding: 11px 22px; border-radius: 999px; border: 0; cursor: pointer; }
+.cta:hover { filter: brightness(1.06); }
+.cta svg { width: 18px; height: 18px; }
+.cta.out { background: var(--surface); color: var(--link); border: 1.5px solid var(--line); }
+.burger { display: none; background: none; border: 1.5px solid rgba(255,255,255,0.55); color: inherit; border-radius: 999px; padding: 7px 18px; font: 600 0.9rem var(--font-display); cursor: pointer; }
+.menubar .cta { margin-block: 8px; }
+@media (max-width: 1160px) {
+  .burger { display: block; margin-block: 10px; }
+  .menubar .in { flex-wrap: wrap; }
+  .menu { display: none; flex-direction: column; width: 100%; order: 3; padding-bottom: 10px; }
+  .menubar.show .menu { display: flex; }
+  .menu > li > a, .menu > li > button { height: 48px; width: 100%; justify-content: space-between; padding: 0 4px; }
+  .dd { position: static; box-shadow: none; border: 0; border-inline-start: 4px solid var(--accent); border-radius: 0; margin-inline-start: 4px; }
+  .menubar .cta { order: 2; }
+}
+
+/* Hero */
+.hero { background: var(--bg2); position: relative; overflow: hidden; text-align: center; }
+.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.hero::before { width: 440px; height: 440px; background: var(--c2); opacity: 0.11; inset-block-start: -200px; inset-inline-start: -140px; }
+.hero::after { width: 380px; height: 380px; background: var(--c3); opacity: 0.2; inset-block-end: -190px; inset-inline-end: -120px; }
+.hero .in { position: relative; padding-block: 46px 44px; }
+.hero h1 { font-size: clamp(1.55rem, 3.8vw, 2.6rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; color: var(--fg); }
+:root[lang="ar"] .hero h1 { text-transform: none; letter-spacing: 0; }
+.hero .sub { margin: 12px auto 0; color: var(--muted); }
+.flow { list-style: none; margin: 36px 0 0; padding: 0; display: flex; justify-content: center; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+.flow li { display: flex; align-items: center; gap: 6px; }
+.flow a { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 200px; text-decoration: none; color: var(--fg); font: 700 1rem var(--font-display); text-align: center; }
+.flow .disc { width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 6px solid var(--surface); box-shadow: var(--shadow); transition: transform 0.2s; }
+.flow a:hover .disc { transform: translateY(-4px) scale(1.04); }
+.flow .d1 { background: var(--c1); color: var(--on1); } .flow .d2 { background: var(--c2); color: var(--on2); }
+.flow .d3 { background: var(--c3); color: var(--on3); } .flow .d4 { background: var(--c4); color: var(--on4); }
+.flow .disc svg { width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.flow small { display: block; font: 400 0.86rem var(--font-body); color: var(--muted); margin-top: 2px; }
+.flow .arr { width: 40px; height: 24px; color: var(--muted); flex: none; margin-top: 48px; }
+:root[dir="rtl"] .flow .arr { transform: scaleX(-1); }
+@media (max-width: 780px) { .flow .arr { display: none; } .flow a { width: 150px; } .flow .disc { width: 98px; height: 98px; } .flow .disc svg { width: 42px; height: 42px; } }
+@media (prefers-reduced-motion: reduce) { .flow .disc { transition: none; } }
+
+/* Sections */
+main > section { padding-block: 64px 60px; }
+main > section:nth-of-type(even) { background: var(--bg2); }
+.eyebrow { font: 700 0.8rem var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--link); margin-bottom: 6px; }
+:root[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 0.9rem; }
+.lead { color: var(--muted); margin-top: 8px; }
+.src { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 7px; margin-inline-start: 8px; vertical-align: middle; font-family: var(--font-body); background: var(--surface); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.grid > * { min-width: 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 14px 0; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { text-align: start; vertical-align: top; padding: 11px 15px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font: 700 0.78rem var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+:root[lang="ar"] th { letter-spacing: 0; font-size: 0.88rem; text-transform: none; }
+td.n, th.n { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: end; }
+.note { background: var(--warn-bg); color: var(--warn); border-radius: 12px; padding: 13px 17px; margin: 16px 0; font-size: 0.92rem; max-width: 82ch; }
+.pill { display: inline-block; font-size: 0.8rem; font-weight: 700; border-radius: 999px; padding: 3px 12px; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.warn { background: var(--warn-bg); color: var(--warn); }
+
+/* Onglets et cartes */
+.tabs { display: flex; gap: 4px 26px; flex-wrap: wrap; border-bottom: 2px solid var(--line); margin-top: 18px; }
+.tabs button { background: none; border: 0; border-bottom: 4px solid transparent; padding: 10px 2px; font: 700 1rem var(--font-display); color: var(--muted); cursor: pointer; margin-bottom: -2px; }
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.cards { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); margin-top: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; box-shadow: var(--shadow); }
+.card h4 { font-size: 1.05rem; font-weight: 700; }
+.card p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+.card a.more { margin-top: auto; padding-top: 10px; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+.card a.more:hover { text-decoration: underline; }
+
+/* Carte mentale */
+.mapwrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-top: 18px; box-shadow: var(--shadow); }
+.mapwrap svg { display: block; min-width: 980px; width: 100%; height: auto; direction: ltr; }
+.hint { color: var(--muted); font-size: 0.85rem; margin: 8px 0 0; }
+.leaf { width: 100%; height: 100%; display: flex; align-items: center; padding: 0 10px; border: 1.5px solid var(--c); border-radius: 8px; background: var(--surface); color: var(--fg); font: 500 12px/1.3 var(--font-body); }
+.bnode { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8px; border-radius: 10px; background: var(--c); color: var(--on-b); font: 700 14px/1.2 var(--font-display); }
+.cnode { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; border-radius: 14px; background: var(--fg); color: var(--bg); font: 700 17px/1.2 var(--font-display); }
+:root[lang="ar"] .leaf, :root[lang="ar"] .bnode, :root[lang="ar"] .cnode { direction: rtl; font-size: 13px; }
+:root[lang="ar"] .bnode { font-size: 15px; }
+
+/* Outils */
+.diag { display: grid; gap: 22px; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; margin-top: 20px; }
+@media (max-width: 900px) { .diag { grid-template-columns: minmax(0, 1fr); } }
+fieldset { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+legend { font: 700 0.98rem var(--font-display); padding: 0; margin-bottom: 8px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts label { position: relative; }
+.opts input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+.opts span { display: inline-block; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 14px; font-size: 0.93rem; background: var(--bg); }
+.opts input:checked + span { border-color: var(--fill); background: var(--fill); color: var(--on-fill); font-weight: 600; }
+.opts input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+input[type="number"] { font: inherit; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); width: 100%; max-width: 220px; }
+.result h3 { margin-top: 0; }
+.bigform { font: 700 2.1rem var(--font-display); color: var(--link); line-height: 1.1; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 12px 0; font-size: 0.93rem; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 600; }
+.alerts { display: grid; gap: 8px; margin: 12px 0; }
+.alerts div { border-radius: 10px; padding: 9px 13px; font-size: 0.92rem; }
+.a-warn { background: var(--warn-bg); color: var(--warn); } .a-bad { background: var(--bad-bg); color: var(--bad); } .a-ok { background: var(--ok-bg); color: var(--ok); }
+.check { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+.check li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-size: 0.93rem; }
+.check input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--fill); }
+.check .meta { display: block; color: var(--muted); font-size: 0.85rem; }
+.prog { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); margin: 6px 0 12px; }
+.prog .bar { flex: 1; height: 10px; border-radius: 999px; background: var(--bg2); overflow: hidden; }
+.prog .bar i { display: block; height: 100%; background: var(--c3); border-radius: 999px; transition: width 0.25s; }
+.saved { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.saved button { background: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 14px; font: 600 0.82rem var(--font-body); color: var(--link); cursor: pointer; }
+
+/* Timeline */
+.time { list-style: none; margin: 18px 0; padding: 0; display: grid; }
+.time li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; position: relative; padding-bottom: 20px; }
+.time li::before { content: ""; position: absolute; inset-inline-start: 18px; top: 36px; bottom: 0; width: 2px; background: var(--line); }
+.time li:last-child::before { display: none; }
+.time .dot { width: 36px; height: 36px; border-radius: 50%; background: var(--fill); color: var(--on-fill); display: flex; align-items: center; justify-content: center; font: 700 0.92rem var(--font-display); }
+.time b { font-family: var(--font-display); }
+.time .meta { color: var(--muted); font-size: 0.9rem; display: block; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
+.chips button { border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 6px 15px; font: 600 0.9rem var(--font-body); cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }
+
+details { border-bottom: 1px solid var(--line); background: var(--surface); }
+details:first-of-type { border-top: 1px solid var(--line); border-radius: 12px 12px 0 0; }
+details:last-of-type { border-radius: 0 0 12px 12px; }
+summary { cursor: pointer; padding: 15px 16px; font: 700 1rem var(--font-display); display: flex; justify-content: space-between; gap: 12px; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--link); font-size: 1.4rem; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details .body { padding: 0 16px 16px; font-size: 0.95rem; color: var(--muted); }
+.stack { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.stack details:first-of-type, .stack details:last-of-type { border-radius: 0; border-top: 0; }
+.stack details:last-of-type { border-bottom: 0; }
+
+footer { background: var(--menu); color: var(--on-menu); }
+footer .in { padding-block: 44px 28px; }
+.fgrid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+footer h4 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+:root[lang="ar"] footer h4 { text-transform: none; letter-spacing: 0; }
+footer a { color: #FFE9B8; }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.93rem; }
+footer p { font-size: 0.9rem; opacity: 0.92; }
+.legal { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.28); font-size: 0.82rem; opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .prog .bar i { transition: none; } }
+
+/* ===== Animations et effets (couche ajoutée) ===== */
+@keyframes riseIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(0.3) translateY(34px); } 60% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: none; } }
+@keyframes drift1 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(70px, 46px) scale(1.14); } }
+@keyframes drift2 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-60px, -34px) scale(1.12); } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-20px) rotate(6deg); } }
+@keyframes ring { 0% { transform: scale(0.92); opacity: 0.55; } 100% { transform: scale(1.45); opacity: 0; } }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+@keyframes shine { 0% { inset-inline-start: -80%; } 35%, 100% { inset-inline-start: 140%; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 176, 32, 0.6); } 70%, 100% { box-shadow: 0 0 0 16px rgba(255, 176, 32, 0); } }
+@keyframes gradtxt { to { background-position: -300% 0; } }
+@keyframes slide { to { background-position: -200% 0; } }
+@keyframes swap { 0% { transform: scale(0.82); opacity: 0.2; } 60% { transform: scale(1.07); opacity: 1; } 100% { transform: none; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes nodeIn { from { opacity: 0; transform: scale(0.55); } to { opacity: 1; transform: none; } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(30px) scale(0.9); } }
+
+.scrollbar { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60; pointer-events: none; }
+.scrollbar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--c2), var(--c3), var(--c1), var(--c4)); }
+:root[dir="rtl"] .scrollbar i { transform-origin: 100% 50%; }
+
+.menubar { position: sticky; top: 0; transition: box-shadow 0.3s; }
+.menubar.stuck { box-shadow: 0 10px 28px rgba(10, 25, 90, 0.32); }
+@media (max-width: 1160px) { .menubar.show { max-height: 100vh; overflow-y: auto; } }
+main > section, #top, footer { scroll-margin-top: 64px; }
+.logo svg { transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+.logo:hover svg { transform: rotate(-9deg) scale(1.1); }
+
+.hero::before { animation: drift1 14s ease-in-out infinite; }
+.hero::after { animation: drift2 17s ease-in-out infinite; }
+.hero .spot { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), rgba(36, 87, 245, 0.16), transparent 60%); }
+.hero:hover .spot { opacity: 1; }
+.hero h1 {
+  background: linear-gradient(90deg, var(--fg), var(--b1), var(--b3), var(--b2), var(--fg)); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  animation: riseIn 0.8s 0.05s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, gradtxt 9s linear infinite;
+}
+.hero .sub { animation: riseIn 0.8s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.flow li:nth-child(1) .disc { animation: popIn 0.75s 0.45s backwards; } .flow li:nth-child(3) .disc { animation: popIn 0.75s 0.65s backwards; }
+.flow li:nth-child(5) .disc { animation: popIn 0.75s 0.85s backwards; } .flow li:nth-child(7) .disc { animation: popIn 0.75s 1.05s backwards; }
+.flow li > a > span:last-child { animation: riseIn 0.6s 1s backwards; }
+.flow .arr { animation: riseIn 0.5s 0.9s backwards; }
+.flow .arr path { animation: nudge 1.8s ease-in-out infinite; }
+.flow .disc { position: relative; }
+.flow .disc::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid var(--ring, var(--c1)); opacity: 0; pointer-events: none; animation: ring 3.2s ease-out infinite; }
+.flow .d1 { --ring: var(--c1); } .flow .d2 { --ring: var(--c2); } .flow .d3 { --ring: var(--c3); } .flow .d4 { --ring: var(--c4); }
+.flow li:nth-child(3) .disc::after { animation-delay: 0.8s; } .flow li:nth-child(5) .disc::after { animation-delay: 1.6s; } .flow li:nth-child(7) .disc::after { animation-delay: 2.4s; }
+.flow a:hover .disc { transform: translateY(-6px) scale(1.08) rotate(-3deg); }
+
+.deco { position: absolute; inset: 0; pointer-events: none; }
+.deco svg { position: absolute; width: 58px; height: 58px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; animation: float 7s ease-in-out infinite; }
+.deco .f1 { color: var(--b1); inset-inline-start: 6%; top: 20%; } .deco .f2 { color: var(--b5); inset-inline-end: 7%; top: 16%; animation-delay: -2s; }
+.deco .f3 { color: var(--b2); inset-inline-start: 9%; bottom: 20%; animation-delay: -4s; } .deco .f4 { color: var(--b4); inset-inline-end: 9%; bottom: 24%; animation-delay: -1s; }
+@media (max-width: 1280px) { .deco { display: none; } }
+
+.stats { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 44px; margin: 40px auto 0; padding: 18px 32px; width: fit-content; max-width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); animation: riseIn 0.7s 1.2s backwards; }
+.stats li { text-align: center; min-width: 110px; }
+.stats b { display: block; font: 700 2.4rem var(--font-display); color: var(--link); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 0.88rem; color: var(--muted); }
+
+.cta { position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+.cta::after { content: ""; position: absolute; top: 0; bottom: 0; width: 55%; inset-inline-start: -80%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent); transform: skewX(-20deg); pointer-events: none; animation: shine 3.8s 1.6s infinite; }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(255, 176, 32, 0.45); }
+.menubar .cta { animation: pulse 2.8s 2s infinite; }
+
+.card, .panel, .tablewrap { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 18px 38px rgba(36, 87, 245, 0.2); border-color: var(--fill); }
+.time .dot { transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.5); }
+.time li:hover .dot { transform: scale(1.18) rotate(8deg); }
+.chips button, .opts span, .tabs button, summary { transition: transform 0.15s, background-color 0.2s, border-color 0.2s, color 0.2s; }
+.chips button:hover, .opts label:hover span { transform: translateY(-2px); }
+.prog .bar i { background: linear-gradient(90deg, var(--c3), var(--c2), var(--c3)); background-size: 200% 100%; animation: slide 3s linear infinite; }
+.bigform.swap { animation: swap 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+
+main h2::after { content: ""; display: block; height: 5px; width: 64px; margin-top: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--c4)); transform-origin: left center; }
+:root[dir="rtl"] main h2::after { transform-origin: right center; }
+
+.rv { opacity: 0; transform: translateY(30px) scale(0.98); transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+.rv.z { transform: translateY(24px) scale(0.93); }
+.rv.on { opacity: 1; transform: none; }
+h2.rv::after { transform: scaleX(0); }
+h2.rv.on::after { transform: scaleX(1); transition: transform 0.8s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.time li.rv::before { transform: scaleY(0); transform-origin: top; }
+.time li.rv.on::before { transform: scaleY(1); transition: transform 0.6s 0.35s; }
+
+.anim #map path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.anim #map.play path { animation: draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: calc(var(--i, 0) * 32ms); }
+.anim #map .cnode, .anim #map .bnode, .anim #map .leaf { opacity: 0; }
+.anim #map.play .cnode, .anim #map.play .bnode, .anim #map.play .leaf { animation: nodeIn 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25) forwards; animation-delay: calc(var(--i, 0) * 38ms + 250ms); }
+
+.totop { position: fixed; inset-inline-end: 18px; bottom: 18px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--fill); color: var(--on-fill); box-shadow: var(--shadow); cursor: pointer; z-index: 50; display: grid; place-items: center; opacity: 0; transform: translateY(24px) scale(0.8); pointer-events: none; transition: opacity 0.3s, transform 0.3s; }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { transform: translateY(-3px); }
+.totop svg { width: 22px; height: 22px; }
+.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 80; }
+.toast { position: fixed; inset-inline: 0; bottom: 28px; margin-inline: auto; width: max-content; max-width: calc(100% - 32px); background: var(--fg); color: var(--bg); padding: 12px 22px; border-radius: 999px; font: 600 0.95rem var(--font-display); z-index: 90; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); animation: toastIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+.toast.out { opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
+
+@media print { .rv { opacity: 1 !important; transform: none !important; } .scrollbar, .totop, .deco { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv { opacity: 1; transform: none; }
+  .hero h1 { -webkit-text-fill-color: currentColor; background: none; color: var(--fg); }
+}
+</style>
+
+<div class="scrollbar" id="sbar" aria-hidden="true"><i></i></div>
+<button class="totop" id="totop" type="button" aria-label="Retour en haut" data-ar-label="العودة إلى الأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<div class="util">
+  <div class="in">
+    <span data-ar="مشروع بيداغوجي · مادة القانون وأخلاقيات تكنولوجيا المعلومات">Projet pédagogique · cours Droit et éthique de l'IT</span>
+    <nav aria-label="Liens utiles" data-ar-label="روابط مفيدة">
+      <a href="#sources" data-ar="المصادر الرسمية">Sources officielles</a>
+      <a href="#loi" data-ar="النصوص القانونية">Textes de loi</a>
+      <a href="#contact" data-ar="الاتصال">Contacts</a>
+      <button class="langbtn" id="langbtn" type="button" lang="ar">العربية</button>
+    </nav>
+  </div>
+</div>
+
+<div class="brandbar">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="Lance ta Startup" data-ar-label="Lance ta Startup">
+      <svg viewBox="0 0 54 54" aria-hidden="true">
+        <rect x="1" y="1" width="52" height="52" rx="15" fill="var(--c2)"/>
+        <path d="M14 38 L27 14 L40 38" fill="none" stroke="var(--c1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="27" cy="38" r="4.5" fill="var(--c3)"/>
+      </svg>
+      <span><b>Lance ta Startup</b><small data-ar="دليلك لبعث مؤسسة ناشئة وحماية فكرتك في تونس">Votre guide pour créer et protéger une startup en Tunisie</small></span>
+    </a>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="q" autocomplete="off" placeholder="Rechercher (ex. SARL, brevet, CNSS)" data-ar-ph="ابحث (مثال: SARL، براءة، CNSS)" aria-label="Rechercher dans le site" data-ar-label="البحث في الموقع">
+      <ul class="results" id="results" hidden></ul>
+    </div>
+  </div>
+</div>
+
+<div class="menubar" id="menubar">
+  <div class="in">
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-ar="القائمة">Menu</button>
+    <ul class="menu" id="menu">
+      <li>
+        <button type="button" aria-expanded="false" aria-haspopup="true"><span data-ar="بعث شركة">Créer sa société</span> <svg class="chev" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <ul class="dd">
+          <li><a href="#parcours" data-ar="تشخيص الصيغة القانونية لمشروعي">Diagnostic de ma forme juridique</a></li>
+          <li><a href="#formes" data-ar="مقارنة الصيغ القانونية">Comparer les formes juridiques</a></li>
+          <li><a href="#etapes" data-ar="المراحل والآجال والكلفة">Étapes, délais et coûts</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" aria-expanded="false" aria-haspopup="true"><span data-ar="علامة المؤسسة الناشئة">Label Startup</span> <svg class="chev" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <ul class="dd">
+          <li><a href="#label" data-ar="الشروط والإجراءات">Conditions et procédure</a></li>
+          <li><a href="#avantages" data-ar="الامتيازات الـ16">Les 16 avantages</a></li>
+        </ul>
+      </li>
+      <li>
+        <button type="button" aria-expanded="false" aria-haspopup="true"><span data-ar="حماية الفكرة">Protéger son idée</span> <svg class="chev" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <ul class="dd">
+          <li><a href="#brevet" data-ar="براءة الاختراع">Le brevet d'invention</a></li>
+          <li><a href="#calculateur" data-ar="حاسبة كلفة البراءة">Calculateur de coûts d'un brevet</a></li>
+          <li><a href="#innorpi" data-ar="INNORPI والإيداع عن بعد">INNORPI et dépôt en ligne</a></li>
+          <li><a href="#loi" data-ar="القانون عدد 84 لسنة 2000">Loi n° 2000-84</a></li>
+        </ul>
+      </li>
+      <li><a href="#droit" data-ar="القانون والأخلاقيات">Droit et éthique</a></li>
+      <li><a href="#carte" data-ar="الخريطة الذهنية">Carte mentale</a></li>
+      <li>
+        <button type="button" aria-expanded="false" aria-haspopup="true"><span data-ar="مصادر">Ressources</span> <svg class="chev" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <ul class="dd">
+          <li><a href="#faq" data-ar="الأسئلة الشائعة">Questions fréquentes</a></li>
+          <li><a href="#sources" data-ar="المصادر الرسمية">Sources officielles</a></li>
+          <li><a href="#apropos" data-ar="حول المشروع">À propos du projet</a></li>
+        </ul>
+      </li>
+    </ul>
+    <a class="cta" href="#parcours">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <span data-ar="مساري">Mon parcours</span>
+    </a>
+  </div>
+</div>
+
+<div class="hero" id="top">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="deco" aria-hidden="true">
+    <svg class="f1" viewBox="0 0 24 24"><path d="M12 2c3 3 4 7 4 11l-4 3-4-3c0-4 1-8 4-11z"/><circle cx="12" cy="9" r="1.6"/><path d="M8 13l-3 4 3-1M16 13l3 4-3-1M10.5 18.5L12 22l1.5-3.5"/></svg>
+    <svg class="f2" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+    <svg class="f3" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+    <svg class="f4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.7 2.5 1.7-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.5 2.5-1.5"/></svg>
+  </div>
+  <div class="in">
+    <h1 data-ar="مسار موجَّه لبعث مؤسسة ناشئة">Parcours guidé de création de startup</h1>
+    <p class="sub" data-ar="أربع مراحل للانتقال من الفكرة إلى مؤسسة ناشئة حاصلة على العلامة. اختر مرحلة للانتقال إليها.">Quatre étapes pour passer de l'idée à la startup labellisée. Choisis une étape pour y aller.</p>
+    <ol class="flow">
+      <li><a href="#brevet"><span class="disc d1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span><span data-ar="1. حماية الفكرة">1. Protéger l'idée</span><small data-ar="البراءة، INNORPI">Brevet, INNORPI</small></span></a></li>
+      <li><svg class="arr" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h32M26 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li><a href="#parcours"><span class="disc d2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M3.5 5l1.2 1.2L7 4M3.5 12l1.2 1.2L7 11M3.5 19l1.2 1.2L7 18"/></svg></span><span><span data-ar="2. التشخيص">2. Diagnostic</span><small data-ar="الصيغة القانونية الملائمة">Forme juridique adaptée</small></span></a></li>
+      <li><svg class="arr" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h32M26 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li><a href="#etapes"><span class="disc d3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M3 21h18"/></svg></span><span><span data-ar="3. بعث الشركة">3. Créer la société</span><small data-ar="السجل الوطني، الجباية، CNSS">RNE, fiscal, CNSS</small></span></a></li>
+      <li><svg class="arr" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h32M26 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li><a href="#label"><span class="disc d4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span><span><span data-ar="4. علامة المؤسسة الناشئة">4. Label Startup</span><small data-ar="الشروط والامتيازات">Conditions et avantages</small></span></a></li>
+    </ol>
+    <ul class="stats">
+      <li><b data-count="4">4</b><span data-ar="مراحل موجَّهة">étapes guidées</span></li>
+      <li><b data-count="7">7</b><span data-ar="أسئلة للتشخيص">questions de diagnostic</span></li>
+      <li><b data-count="16">16</b><span data-ar="امتيازا للعلامة">avantages du label</span></li>
+      <li><b data-count="20">20</b><span data-ar="سنة من المعاليم محسوبة">ans d'annuités calculées</span></li>
+    </ul>
+  </div>
+</div>
+
+<main>
+
+<section id="explorer"><div class="in">
+  <div class="eyebrow" data-ar="استكشف">Explorez</div>
+  <h2 data-ar="ماذا ستجد هنا">Ce que tu peux trouver ici</h2>
+  <div class="tabs" role="tablist" aria-label="Thèmes" data-ar-label="المحاور">
+    <button type="button" role="tab" id="t-creer" aria-selected="true" aria-controls="p-creer" data-ar="البعث">Créer</button>
+    <button type="button" role="tab" id="t-label" aria-selected="false" aria-controls="p-label" tabindex="-1" data-ar="العلامة">Label</button>
+    <button type="button" role="tab" id="t-brevet" aria-selected="false" aria-controls="p-brevet" tabindex="-1" data-ar="البراءة">Brevet</button>
+    <button type="button" role="tab" id="t-droit" aria-selected="false" aria-controls="p-droit" tabindex="-1" data-ar="القانون">Droit</button>
+  </div>
+  <div class="cards" id="p-creer" role="tabpanel" aria-labelledby="t-creer">
+    <div class="card"><h4 data-ar="تشخيص في 7 أسئلة">Diagnostic en 7 questions</h4><p data-ar="عدد الشركاء، رأس المال، اللجوء العلني للادخار: تقترح الأداة الصيغة القانونية وتنشئ قائمة مهامك.">Nombre d'associés, capital, appel public à l'épargne : l'outil propose la forme juridique et génère ta checklist.</p><a class="more" href="#parcours" data-ar="ابدأ التشخيص">Lancer le diagnostic</a></div>
+    <div class="card"><h4 data-ar="SUARL أم SARL أم SA؟">SUARL, SARL ou SA ?</h4><p data-ar="الشركاء المسموح بهم ورأس المال الأدنى وحالات استعمال كل صيغة، جنبا إلى جنب.">Associés autorisés, capital minimum et cas d'usage de chaque forme, côte à côte.</p><a class="more" href="#formes" data-ar="قارن">Comparer</a></div>
+    <div class="card"><h4 data-ar="المراحل والآجال والكلفة">Étapes, délais et coûts</h4><p data-ar="من حجز التسمية إلى المعرّف الجبائي وCNSS، مع ميزانية تقديرية دون رأس المال.">De la réservation du nom au matricule fiscal et à la CNSS, avec un budget estimé hors capital.</p><a class="more" href="#etapes" data-ar="عرض خارطة الطريق">Voir la roadmap</a></div>
+  </div>
+  <div class="cards" id="p-label" role="tabpanel" aria-labelledby="t-label" hidden>
+    <div class="card"><h4 data-ar="شروط العلامة">Conditions du label</h4><p data-ar="أقل من 8 سنوات، الابتكار، ثلثا رأس المال بحوزة أشخاص طبيعيين، إمكانات نمو.">Moins de 8 ans, innovation, capital détenu aux 2/3 par des personnes physiques, potentiel de croissance.</p><a class="more" href="#label" data-ar="قراءة الشروط">Lire les conditions</a></div>
+    <div class="card"><h4 data-ar="الإجراءات عن بعد">Procédure en ligne</h4><p data-ar="ملف على البوابة، دورة منح العلامة، تصويت، علامة أولية ثم العلامة.">Dossier sur le portail, session de labellisation, vote, pré-label puis label.</p><a class="more" href="#label" data-ar="تتبّع المراحل">Suivre les étapes</a></div>
+    <div class="card"><h4 data-ar="16 امتيازا">16 avantages</h4><p data-ar="إعفاءات، منحة عيش، عطلة بعث، صفقات عمومية، حساب بالعملة.">Exonérations, bourse de vie, congé de création, marchés publics, compte en devises.</p><a class="more" href="#avantages" data-ar="تصفية الامتيازات">Filtrer les avantages</a></div>
+  </div>
+  <div class="cards" id="p-brevet" role="tabpanel" aria-labelledby="t-brevet" hidden>
+    <div class="card"><h4 data-ar="هل فكرتي قابلة للحماية ببراءة؟">Mon idée est-elle brevetable ?</h4><p data-ar="الجِدّة والنشاط الاختراعي والتطبيق الصناعي، وما يستثنيه القانون.">Nouveauté, activité inventive, application industrielle, et ce qui est exclu par la loi.</p><a class="more" href="#brevet" data-ar="تحقّق">Vérifier</a></div>
+    <div class="card"><h4 data-ar="حاسبة الكلفة">Calculateur de coûts</h4><p data-ar="الإيداع والمطالب والأولوية والمعاليم السنوية على 20 سنة، مع خيار المؤسسة الحاصلة على العلامة.">Dépôt, revendications, priorité et annuités sur 20 ans, avec l'option startup labellisée.</p><a class="more" href="#calculateur" data-ar="احسب">Calculer</a></div>
+    <div class="card"><h4 data-ar="القانون عدد 84 لسنة 2000">Loi n° 2000-84</h4><p data-ar="الإيداع والفحص والنشر والرخص والتقليد: الفصول التي يجب الاستشهاد بها.">Dépôt, examen, publication, licences, contrefaçon : les articles à citer.</p><a class="more" href="#loi" data-ar="تصفّح">Parcourir</a></div>
+  </div>
+  <div class="cards" id="p-droit" role="tabpanel" aria-labelledby="t-droit" hidden>
+    <div class="card"><h4 data-ar="القانون والأخلاقيات">Droit et éthique</h4><p data-ar="ما يميز قاعدة ملزمة عن مبدأ أخلاقي: الإلزام والكونية والنشر.">Ce qui distingue une règle exécutoire d'un principe moral : contrainte, universalité, publication.</p><a class="more" href="#droit" data-ar="قارن">Comparer</a></div>
+    <div class="card"><h4 data-ar="النصوص المرجعية">Textes de référence</h4><p data-ar="مجلة الشركات التجارية (القانون 2000-93)، السجل الوطني للمؤسسات (2018-52)، البراءات (2000-84).">Code des sociétés commerciales (loi 2000-93), RNE (loi 2018-52), brevets (loi 2000-84).</p><a class="more" href="#sources" data-ar="عرض المصادر">Voir les sources</a></div>
+  </div>
+</div></section>
+
+<section id="carte"><div class="in">
+  <div class="eyebrow" data-ar="نظرة شاملة">Vue d'ensemble</div>
+  <h2 data-ar="الخريطة الذهنية">Carte mentale</h2>
+  <div class="mapwrap"><svg id="map" role="img" aria-label="Carte mentale du site" data-ar-label="الخريطة الذهنية للموقع"></svg></div>
+  <p class="hint" data-ar="على الهاتف، مرّر الخريطة أفقيا. كل المحتوى مكتوب أيضا في الأقسام أدناه.">Sur téléphone, fais défiler la carte horizontalement. Tout le contenu est aussi écrit dans les sections ci-dessous.</p>
+</div></section>
+
+<section id="parcours"><div class="in">
+  <div class="eyebrow" data-ar="المرحلة 2 · أداة">Étape 2 · Outil</div>
+  <h2 data-ar="تشخيص الصيغة القانونية لمشروعي">Diagnostic de ma forme juridique</h2>
+  <p class="lead" data-ar="أجب عن الأسئلة. تتحدّث النتيجة عند كل إجابة، وتُحفظ إجاباتك على هذا الجهاز.">Réponds aux questions. Le résultat se met à jour à chaque réponse et tes réponses sont enregistrées sur cet appareil.</p>
+  <div class="diag">
+    <div>
+    <form class="panel" id="diag" onsubmit="return false">
+      <fieldset>
+        <legend data-ar="كم عدد الشركاء عند الانطلاق؟">Combien d'associés au départ ?</legend>
+        <div class="opts">
+          <label><input type="radio" name="assoc" value="1"><span data-ar="شريك واحد">Un seul</span></label>
+          <label><input type="radio" name="assoc" value="2-6" checked><span data-ar="2 إلى 6">2 à 6</span></label>
+          <label><input type="radio" name="assoc" value="7-50"><span data-ar="7 إلى 50">7 à 50</span></label>
+          <label><input type="radio" name="assoc" value="50+"><span data-ar="أكثر من 50">Plus de 50</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-ar="هل تعتزم اللجوء العلني للادخار (الإدراج بالبورصة)؟">Appel public à l'épargne prévu (cotation en bourse) ?</legend>
+        <div class="opts">
+          <label><input type="radio" name="ape" value="non" checked><span data-ar="لا">Non</span></label>
+          <label><input type="radio" name="ape" value="oui"><span data-ar="نعم">Oui</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><label for="capital" data-ar="رأس المال الذي يمكنك تحريره (د.ت)">Capital que tu peux libérer (TND)</label></legend>
+        <input type="number" id="capital" min="0" step="100" value="1000" inputmode="numeric">
+      </fieldset>
+      <fieldset>
+        <legend data-ar="مشروعك مبتكر وله نموذج أولي (POC)؟">Ton projet est innovant, avec prototype ou POC ?</legend>
+        <div class="opts">
+          <label><input type="radio" name="poc" value="oui" checked><span data-ar="نعم">Oui</span></label>
+          <label><input type="radio" name="poc" value="non"><span data-ar="ليس بعد">Pas encore</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-ar="الشركة">Société</legend>
+        <div class="opts">
+          <label><input type="radio" name="age" value="new" checked><span data-ar="لم تُبعث بعد">Pas encore créée</span></label>
+          <label><input type="radio" name="age" value="lt8"><span data-ar="بُعثت منذ أقل من 8 سنوات">Créée il y a moins de 8 ans</span></label>
+          <label><input type="radio" name="age" value="ge8"><span data-ar="بُعثت منذ 8 سنوات أو أكثر">Créée il y a 8 ans ou plus</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-ar="رقم المعاملات والموازنة (سقف الدرس: 30 م.د)">Chiffre d'affaires et bilan (seuil du cours : 30 MDT)</legend>
+        <div class="opts">
+          <label><input type="radio" name="ca" value="lt" checked><span data-ar="أقل من 30 م.د">Moins de 30 MDT</span></label>
+          <label><input type="radio" name="ca" value="ge"><span data-ar="30 م.د أو أكثر">30 MDT ou plus</span></label>
+        </div>
+      </fieldset>
+      <fieldset style="margin-bottom:0">
+        <legend data-ar="ثلثا رأس المال بحوزة أشخاص طبيعيين؟">Capital détenu aux 2/3 par des personnes physiques ?</legend>
+        <div class="opts">
+          <label><input type="radio" name="own" value="oui" checked><span data-ar="نعم">Oui</span></label>
+          <label><input type="radio" name="own" value="non"><span data-ar="لا">Non</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="saved"><span id="savedmsg" data-ar="إجاباتك محفوظة على هذا الجهاز.">Tes réponses sont enregistrées sur cet appareil.</span><button type="button" id="reset" data-ar="إعادة تعيين مساري">Réinitialiser mon parcours</button></div>
+    </div>
+    <div class="panel result" id="diag-out" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="formes"><div class="in">
+  <div class="eyebrow" data-ar="بعث شركة">Créer sa société</div>
+  <h2 data-ar="مقارنة الصيغ القانونية">Comparer les formes juridiques</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th data-ar="الصيغة">Forme</th><th data-ar="الشركاء">Associés</th><th class="n" data-ar="رأس المال الأدنى">Capital minimum</th><th data-ar="لمن؟">Pour qui</th><th data-ar="الأجل المتوسط">Délai moyen</th></tr></thead>
+      <tbody>
+        <tr><td data-ar="<strong>SUARL</strong>"><strong>SUARL</strong></td><td data-ar="شريك وحيد">1 associé unique</td><td class="n" data-ar="1 000 د.ت">1 000 TND</td><td data-ar="مشروع يحمله شخص واحد">Projet porté par une seule personne</td><td data-ar="15 إلى 30 يوما">15 à 30 jours</td></tr>
+        <tr><td data-ar="<strong>SARL</strong>"><strong>SARL</strong></td><td data-ar="من 2 إلى 50 شريكا">2 à 50 associés</td><td class="n" data-ar="1 000 د.ت">1 000 TND</td><td data-ar="فريق مؤسسين صغير، مؤسسة صغرى ومتوسطة، مؤسسة ناشئة في البداية">Petite équipe de fondateurs, PME, startup au départ</td><td data-ar="15 إلى 30 يوما">15 à 30 jours</td></tr>
+        <tr><td data-ar="<strong>SA</strong>"><strong>SA</strong></td><td data-ar="7 مساهمين على الأقل">7 actionnaires minimum</td><td class="n" data-ar="5 000 د.ت<br><small>50 000 د.ت عند اللجوء العلني للادخار</small>">5 000 TND<br><small>50 000 TND avec appel public à l'épargne</small></td><td data-ar="هيكل كبير، تمويل بعدد كبير من المساهمين، إدراج بالبورصة">Grande structure, levée de fonds avec beaucoup d'actionnaires, cotation</td><td data-ar="30 إلى 45 يوما">30 à 45 jours</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint" data-ar="الإطار: مجلة الشركات التجارية (القانون عدد 93 لسنة 2000). الصيغ الأخرى (SNC وSAS وغيرها) غير مشمولة هنا: تحقّق من نص القانون قبل الاختيار.">Cadre : Code des sociétés commerciales (loi n° 2000-93). Les autres formes (SNC, SAS, etc.) ne sont pas couvertes ici : à vérifier dans le texte de loi avant de choisir.</p>
+</div></section>
+
+<section id="etapes"><div class="in">
+  <div class="eyebrow" data-ar="المرحلة 3">Étape 3</div>
+  <h2 data-ar="مراحل بعث الشركة وآجالها وكلفتها">Étapes, délais et coûts de création</h2>
+  <ol class="time">
+    <li><span class="dot">1</span><div><b data-ar="حجز التسمية الاجتماعية بالسجل الوطني للمؤسسات">Réserver la dénomination au RNE</b><span class="meta" data-ar="24 إلى 48 ساعة · صالحة 6 أشهر · حوالي 20 د.ت (تقديري)">24 à 48 h · valable 6 mois · environ 20 TND (estimé)</span></div></li>
+    <li><span class="dot">2</span><div><b data-ar="تحرير القانون الأساسي">Rédiger les statuts</b><span class="meta" data-ar="محامٍ: 300 إلى 800 د.ت (تقديري). مع القانون الأساسي: محضر الجلسة التأسيسية، تصريح بالمطابقة، نسخ من بطاقات التعريف، وثيقة تثبت مقر الشركة.">Avocat : 300 à 800 TND (estimé). Avec les statuts : PV de l'assemblée constitutive, déclaration de conformité, copies de CIN, justificatif du siège social.</span></div></li>
+    <li><span class="dot">3</span><div><b data-ar="إيداع رأس المال بالبنك">Déposer le capital en banque</b><span class="meta" data-ar="حساب مجمّد باسم الشركة قيد التأسيس. يسلّم البنك شهادة تحرير رأس المال. مصاريف بنكية: 100 إلى 200 د.ت (تقديري).">Compte bloqué au nom de la société en formation. La banque remet l'attestation de libération du capital. Frais bancaires : 100 à 200 TND (estimé).</span></div></li>
+    <li><span class="dot">4</span><div><b data-ar="تسجيل القانون الأساسي والترسيم بالسجل الوطني للمؤسسات">Enregistrer les statuts et immatriculer au RNE</b><span class="meta" data-ar="5 إلى 10 أيام عمل. الترسيم يمنح الشخصية القانونية (القانون عدد 52 لسنة 2018). معلوم التسجيل المعلن: 200 د.ت (SARL)، 300 د.ت (SA).">5 à 10 jours ouvrables. L'immatriculation donne la personnalité juridique (RNE : loi n° 2018-52). Frais d'enregistrement annoncés : 200 TND (SARL), 300 TND (SA).</span></div></li>
+    <li><span class="dot">5</span><div><b data-ar="المعرّف الجبائي والتصريح بالوجود">Matricule fiscal et déclaration d'existence</b><span class="meta" data-ar="المعرّف الجبائي: 15 يوما على أقصى تقدير. التصريح بالوجود: 30 يوما.">Identifiant fiscal : 15 jours maximum. Déclaration d'existence : 30 jours.</span></div></li>
+    <li><span class="dot">6</span><div><b data-ar="النشر بالرائد الرسمي">Publication au JORT</b><span class="meta" data-ar="150 إلى 300 د.ت (تقديري)">150 à 300 TND (estimé)</span></div></li>
+    <li><span class="dot">7</span><div><b data-ar="الانخراط بالصندوق الوطني للضمان الاجتماعي">Affiliation à la CNSS</b><span class="meta" data-ar="عند انتداب أجراء: في أجل 30 يوما.">Si la société recrute : dans les 30 jours.</span></div></li>
+    <li><span class="dot">8</span><div><b data-ar="التراخيص القطاعية">Autorisations sectorielles</b><span class="meta" data-ar="قد تتطلب الصناعة والصحة والخدمات المالية ترخيصا مسبقا. يمكن لوكالة النهوض بالصناعة والتجديد (APII) التوجيه.">Industrie, santé, services financiers peuvent exiger une autorisation préalable. L'APII peut orienter.</span></div></li>
+  </ol>
+  <div class="note" data-ar="<strong>الميزانية التقديرية: من 620 إلى 1 370 د.ت دون احتساب رأس المال.</strong> هذه تقديرات مأخوذة من أدلة عملية، وبعضها لم تؤكده الإدارات. تحقّق من المبالغ لدى المواقع الرسمية قبل الالتزام."><strong>Budget estimé : 620 à 1 370 TND hors capital social.</strong> Ce sont des estimations tirées de guides pratiques, certaines non confirmées par les administrations. Vérifie les montants sur les portails officiels avant de t'engager.</div>
+</div></section>
+
+<section id="label"><div class="in">
+  <div class="eyebrow" data-ar="المرحلة 4">Étape 4</div>
+  <h2 data-ar="علامة المؤسسة الناشئة: الشروط والإجراءات">Label Startup : conditions et procédure</h2>
+  <div class="grid" style="margin-top:18px">
+    <div class="panel">
+      <h3 style="margin-top:0"><span data-ar="الشروط">Conditions</span> <span class="src" data-ar="الدرس">Cours</span></h3>
+      <ul class="bul">
+        <li data-ar="الإبداع والابتكار وقيمة مضافة عالية">Créativité, innovation, forte valeur ajoutée</li>
+        <li data-ar="اعتماد التكنولوجيات الحديثة">Adoption des nouvelles technologies</li>
+        <li data-ar="القدرة التنافسية وطنيا ودوليا">Compétitivité nationale et internationale</li>
+        <li data-ar="أن تكون مؤسسة منذ أقل من 8 سنوات">Créée depuis moins de 8 ans</li>
+        <li data-ar="رقم المعاملات والموازنة أقل من 30 م.د">Chiffre d'affaires et bilan inférieurs à 30 MDT</li>
+        <li data-ar="رأس مال مستقل عن صناديق الاستثمار أو المؤسسات الناشئة الأجنبية: ثلثاه بحوزة أشخاص طبيعيين">Capital indépendant des fonds d'investissement ou startups étrangères : détenu aux 2/3 par des personnes physiques</li>
+        <li data-ar="نموذج اقتصادي وإمكانات نمو هامة">Business model et potentiel de croissance importants</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0"><span data-ar="معايير الموقع الرسمي">Critères du site officiel</span> <span class="src">startup.gov.tn</span></h3>
+      <ul class="bul">
+        <li data-ar="أقل من 8 سنوات منذ التأسيس القانوني">Moins de 8 ans depuis la constitution juridique</li>
+        <li data-ar="أقل من 100 عون، ومجموع الموازنة أو رقم المعاملات السنوي أقل من 15 م.د">Moins de 100 employés, et total du bilan ou chiffre d'affaires annuel inférieur à 15 MDT</li>
+        <li data-ar="أكثر من ثلثي رأس المال بحوزة أشخاص طبيعيين أو هياكل استثمار مقنّنة أو مؤسسات ناشئة أجنبية">Plus des 2/3 du capital détenus par des personnes physiques, des organismes d'investissement réglementés ou des startups étrangères</li>
+        <li data-ar="نموذج اقتصادي مبتكر">Modèle économique innovant</li>
+        <li data-ar="سوق مستهدفة واسعة، ومنتوج في مرحلة النموذج الأولي (POC) على الأقل، وفريق قادر على التنفيذ">Marché cible vaste, produit au stade POC minimum, équipe capable d'exécuter</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" data-ar="<strong>صيغتان للسقوف.</strong> يذكر الدرس 30 م.د، بينما يذكر الموقع الرسمي (بتاريخ 20/11/2026) 15 م.د ويضيف حدّ 100 عون. في أفريل 2026 أعلنت الوزارة أنها تعدّ «Startup Act 2.0»: لا يزال مشروع قانون دون تاريخ اعتماد. يطبّق التشخيص أعلاه سقوف الدرس."><strong>Deux versions des seuils.</strong> Le cours indique 30 MDT, le site officiel (consulté le 20/11/2026) indique 15 MDT et ajoute la limite de 100 employés. En avril 2026, le ministère a annoncé travailler sur un Startup Act 2.0 : c'est encore un projet de loi, sans date d'adoption. Le diagnostic applique les seuils du cours.</div>
+  <h3 data-ar="الإجراءات عن بعد بالكامل">Procédure 100 % en ligne</h3>
+  <ol class="time">
+    <li><span class="dot">1</span><div><b data-ar="الإعداد">Préparation</b><span class="meta" data-ar="التسجيل بالبوابة، الاستمارة عن بعد، الوثائق القانونية. يمكن إعداد الملف في أي وقت.">Inscription sur le portail, formulaire en ligne, documents juridiques. Le dossier se prépare à tout moment.</span></div></li>
+    <li><span class="dot">2</span><div><b data-ar="الإيداع">Soumission</b><span class="meta" data-ar="فقط خلال دورة منح العلامة المفتوحة. معلوم الترشح 100 د.ت. مطلب واحد كل 6 أشهر.">Uniquement pendant une session de labellisation ouverte. 100 TD de droit de candidature. Une demande tous les 6 mois.</span></div></li>
+    <li><span class="dot">3</span><div><b data-ar="الدراسة">Examen</b><span class="meta" data-ar="الفكرة والنموذج الاقتصادي والعرض (pitch) والعرض التطبيقي (POC حدّ أدنى)، تقييم الابتكار وقابلية التوسع. التصويت: مقبول أو مرفوض أو مدعو لعرض.">Concept, business model, pitch et démo (le POC est le minimum), innovation et évolutivité. Vote : accepté, rejeté ou convoqué pour un pitch.</span></div></li>
+    <li><span class="dot">4</span><div><b data-ar="علامة أولية أو العلامة">Pré-label ou label</b><span class="meta" data-ar="5 آراء إيجابية على الأقل. إذا لم تكن الشركة موجودة: علامة أولية ثم 6 أشهر لبعثها والحصول على العلامة. إذا كانت موجودة: العلامة مباشرة.">5 avis favorables minimum. Si la société n'existe pas encore : pré-label, puis 6 mois pour la créer et obtenir le label. Si elle existe : label direct.</span></div></li>
+  </ol>
+  <p><a class="cta" href="https://startup.gov.tn/fr/startup_act/how_to_obtain_the_label" target="_blank" rel="noopener" data-ar="الصفحة الرسمية للعلامة">Page officielle du label</a></p>
+</div></section>
+
+<section id="avantages"><div class="in">
+  <div class="eyebrow" data-ar="Startup Act · الدرس">Startup Act · cours</div>
+  <h2 data-ar="الامتيازات الـ16 للمؤسسة الناشئة الحاصلة على العلامة">Les 16 avantages d'une startup labellisée</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filtrer par thème" data-ar-label="التصفية حسب المحور"></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th class="n">#</th><th data-ar="الامتياز">Avantage</th><th data-ar="المحتوى">Contenu</th></tr></thead>
+      <tbody id="adv"></tbody>
+    </table>
+  </div>
+</div></section>
+
+<section id="brevet"><div class="in">
+  <div class="eyebrow" data-ar="المرحلة 1">Étape 1</div>
+  <h2 data-ar="براءة الاختراع">Le brevet d'invention</h2>
+  <p class="lead"><span data-ar="براءة الاختراع سند ملكية صناعية يمنح صاحبه حقا حصريا ومؤقتا في استغلال الاختراع.">Un brevet est un titre de propriété industrielle : il donne à son titulaire un droit exclusif temporaire d'exploiter l'invention.</span> <span class="src" data-ar="وثيقة البراءة">Fiche brevet</span></p>
+  <div class="grid" style="margin-top:18px">
+    <div class="panel">
+      <h3 style="margin-top:0" data-ar="3 شروط">3 conditions</h3>
+      <p data-ar="<strong>الجِدّة.</strong> لا شيء مماثل أصبح متاحا للعموم قبل تاريخ الإيداع."><strong>Nouveauté.</strong> Rien de comparable n'a été rendu accessible au public avant la date de dépôt.</p>
+      <p data-ar="<strong>النشاط الاختراعي.</strong> غير بديهي بالنسبة لرجل الحرفة."><strong>Activité inventive.</strong> Pas évidente pour un homme du métier.</p>
+      <p style="margin:0" data-ar="<strong>قابلية التطبيق الصناعي.</strong> يمكن صنعه أو استعماله في الصناعة أو الفلاحة."><strong>Application industrielle.</strong> Fabricable ou utilisable dans l'industrie ou l'agriculture.</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0" data-ar="مستثنى من الحماية">Exclus de la protection</h3>
+      <ul class="bul" style="font-size:0.93rem">
+        <li data-ar="الابتكارات الزخرفية المحضة">Créations purement ornementales</li>
+        <li data-ar="الاكتشافات والنظريات العلمية والطرق الرياضية">Découvertes, théories scientifiques, méthodes mathématiques</li>
+        <li data-ar="الخطط والمبادئ والطرق الذهنية والألعاب والأنشطة الاقتصادية و<strong>البرمجيات</strong>">Plans et méthodes intellectuels, jeux, activités économiques, <strong>logiciels</strong></li>
+        <li data-ar="طرق العلاج والجراحة">Méthodes thérapeutiques et chirurgicales</li>
+        <li data-ar="تقديم المعلومات والمواد الحية الموجودة في الطبيعة">Présentations d'informations, substances vivantes existant dans la nature</li>
+        <li data-ar="الاختراعات المخالفة للآداب العامة أو النظام العام أو الصحة العامة">Inventions contraires aux bonnes mœurs, à l'ordre public ou à la santé publique</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0" data-ar="الإيداع لدى INNORPI">Déposer à l'INNORPI</h3>
+      <ul class="bul" style="font-size:0.93rem">
+        <li data-ar="مطلب (العنوان، المودع، المخترع، الوكيل)">Requête (titre, déposant, inventeur, mandataire)</li>
+        <li data-ar="الوصف في نظيرين">Description en double exemplaire</li>
+        <li data-ar="المطالب في نظيرين">Revendications en double exemplaire</li>
+        <li data-ar="الرسوم عند الاقتضاء، والملخص">Dessins si nécessaires, abrégé descriptif</li>
+        <li data-ar="توكيل الوكيل والمعاليم وحق الأولوية عند الاقتضاء">Pouvoir du mandataire, redevances, priorité éventuelle</li>
+        <li data-ar="اللغات: العربية أو الفرنسية أو الإنجليزية">Langues : arabe, français ou anglais</li>
+        <li data-ar="غير المقيم: وكيل مقيم بتونس">Non-résident : mandataire domicilié en Tunisie</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" data-ar="لا تُحمى البرمجية وحدها (في حدّ ذاتها) بالبراءة وفق القانون (الفصل 2). بالنسبة لمؤسسة ناشئة رقمية، فكّر في حماية العلامة والاسم وتحقّق من السبق قبل الإيداع.">Un logiciel en tant que tel n'est pas brevetable selon la loi (art. 2). Pour une startup du numérique, pense à la protection de la marque et du nom, et vérifie l'antériorité avant de déposer.</div>
+</div></section>
+
+<section id="calculateur"><div class="in">
+  <div class="eyebrow" data-ar="أداة">Outil</div>
+  <h2 data-ar="حاسبة كلفة براءة الاختراع">Calculateur de coûts d'un brevet</h2>
+  <div class="diag">
+    <form class="panel" id="calc" onsubmit="return false">
+      <fieldset>
+        <legend><label for="years" data-ar="مدة المحافظة على البراءة (بالسنوات، 20 كحد أقصى)">Durée de maintien du brevet (années, maximum 20)</label></legend>
+        <input type="number" id="years" min="1" max="20" step="1" value="20" inputmode="numeric">
+      </fieldset>
+      <fieldset>
+        <legend><label for="claims" data-ar="عدد المطالب">Nombre de revendications</label></legend>
+        <input type="number" id="claims" min="1" max="100" step="1" value="12" inputmode="numeric">
+      </fieldset>
+      <fieldset>
+        <legend data-ar="خيارات">Options</legend>
+        <div class="opts">
+          <label><input type="checkbox" id="prio"><span data-ar="المطالبة بحق الأولوية">Revendiquer une priorité</span></label>
+          <label><input type="checkbox" id="lab"><span data-ar="مؤسسة ناشئة حاصلة على العلامة">Startup labellisée</span></label>
+        </div>
+      </fieldset>
+      <p class="note" style="margin:0" data-ar="تُقرأ مبالغ الوثيقة على أنها سعر كل معلوم سنوي ضمن الشريحة. هذا تأويل يجب تأكيده لدى INNORPI.">Les montants de la fiche sont lus comme le prix de chaque annuité de la tranche. C'est une interprétation à confirmer auprès de l'INNORPI.</p>
+    </form>
+    <div class="panel result" id="calc-out" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="innorpi"><div class="in">
+  <div class="eyebrow">INNORPI</div>
+  <h2 data-ar="INNORPI والإيداع عن بعد">INNORPI et dépôt en ligne</h2>
+  <p class="lead" data-ar="يتبع المعهد الوطني للمواصفات والملكية الصناعية وزارة الصناعة والمناجم والطاقة. يقدّم موقعه التوحيد القياسي والإشهاد على المطابقة والملكية الصناعية وأكاديمية الملكية الصناعية وشبكة CATI والتكوين والخدمات عن بعد.">L'Institut National de la Normalisation et de la Propriété Industrielle relève du ministère de l'Industrie, des Mines et de l'Énergie. Son site présente la normalisation, la certification, la propriété industrielle, l'Académie de la PI, le réseau CATI, la formation et les services en ligne.</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="panel">
+      <h3 style="margin-top:0" data-ar="الإيداع عن بعد">Dépôt en ligne</h3>
+      <ol class="time" style="margin-bottom:0">
+        <li><span class="dot">1</span><div><b data-ar="البحث عن السوابق">Recherche d'antériorité</b><span class="meta" data-ar="التأكد من أن الاسم أو الاختراع غير محمي من قبل.">Vérifier que le nom ou l'invention n'est pas déjà protégé.</span></div></li>
+        <li><span class="dot">2</span><div><b data-ar="الإيداع">Dépôt</b><span class="meta" data-ar="تكوين الملف (الوثائق المذكورة أعلاه).">Constituer le dossier (pièces listées plus haut).</span></div></li>
+        <li><span class="dot">3</span><div><b data-ar="الإيداع عن بعد">Dépôt en ligne</b><span class="meta" data-ar="عبر منصة e-filing التابعة لـ INNORPI، بإمضاء إلكتروني مؤمَّن.">Via la plateforme e-filing de l'INNORPI, avec signature électronique sécurisée.</span></div></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0" data-ar="الاتصال">Contact</h3>
+      <dl class="kv">
+        <dt data-ar="العنوان">Adresse</dt><dd data-ar="نهج المساعدة عدد 8، بالقرب من نهج آلان سافاري، المدينة الخضراء، 1003 تونس">Rue Assistance n° 8 par la rue Alain Savary, BP 57, Cité El Khadra, 1003 Tunis</dd>
+        <dt data-ar="الهاتف">Téléphone</dt><dd dir="ltr" style="text-align:start">70 168 400</dd>
+        <dt data-ar="الفاكس">Fax</dt><dd dir="ltr" style="text-align:start">71 807 071</dd>
+        <dt data-ar="البريد الإلكتروني">E-mail</dt><dd dir="ltr" style="text-align:start">contact@innorpi.tn</dd>
+      </dl>
+      <p style="margin-top:14px"><a class="cta out" href="https://www.innorpi.tn/" target="_blank" rel="noopener">innorpi.tn</a> <a class="cta out" href="https://efiling.innorpi.tn/" target="_blank" rel="noopener">efiling.innorpi.tn</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="droit"><div class="in">
+  <div class="eyebrow" data-ar="الدرس">Cours</div>
+  <h2 data-ar="القانون والأخلاقيات">Droit et éthique</h2>
+  <p class="lead" data-ar="القانون مجموعة قواعد وتراتيب مقرونة بخطايا وعقوبات إن لم تُحترم. أما الأخلاقيات فهي مجموعة توجيهات اجتماعية قائمة على مبادئ وقيم أخلاقية: تبيّن ما ينبغي فعله فقط.">Le droit est un ensemble de règles et de règlements assorti de pénalités et de sanctions s'il n'est pas suivi. L'éthique est un ensemble de lignes directrices sociales fondées sur des principes et des valeurs moraux : elle montre seulement ce qui devrait être fait.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th></th><th data-ar="القانون">Droit</th><th data-ar="الأخلاقيات">Éthique</th></tr></thead>
+      <tbody>
+        <tr><td data-ar="<strong>الإلزام</strong>"><strong>Contrainte</strong></td><td data-ar="ملزم وواجب التنفيذ، مع خطايا وعقوبات">Exécutoire, avec pénalités et sanctions</td><td data-ar="لا يمكن فرضها ولا إلزام بها">Ne peut être contrainte ni imposée</td></tr>
+        <tr><td data-ar="<strong>الكونية</strong>"><strong>Universalité</strong></td><td data-ar="كوني: ينطبق على الجميع وليس على فئة واحدة">Universelle : applicable à tout le monde, pas à un seul groupe</td><td data-ar="غير كونية: يخلقها المجتمع وتختلف من مجتمع إلى آخر">Non universelle : créée par une société, elle varie d'une société à l'autre</td></tr>
+        <tr><td data-ar="<strong>النشر</strong>"><strong>Publication</strong></td><td data-ar="منشور: المتطلبات مكتوبة">Publiée : les exigences sont écrites</td><td data-ar="لا تحتاج إلى نشر">N'a pas besoin d'être publiée</td></tr>
+        <tr><td data-ar="<strong>التماسك</strong>"><strong>Cohérence</strong></td><td data-ar="متماسك: لا يمكن أن يتضمن متطلبين متناقضين، وإلا استحال الامتثال لهما">Cohérente : pas deux exigences contradictoires, sinon on ne peut obéir aux deux</td><td data-ar="تعتمد على الفرد واختياره في تعامله مع بقية أفراد المجتمع">Dépend de l'individu et de son choix dans ses interactions avec les autres</td></tr>
+        <tr><td data-ar="<strong>الاحترام</strong>"><strong>Respect</strong></td><td data-ar="مقبول ومطبّق: يجب احترام متطلبات المجتمع">Acceptée et appliquée : les exigences d'une société doivent être respectées</td><td data-ar="غير واجبة التنفيذ">Non exécutoire</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p data-ar="مثال من الدرس: في بعض المجتمعات (الهندوس والبوذيون) يُعدّ توقير الكبار علامة احترام. وفي مجتمعات أخرى لا يحدث ذلك دون أن يُحكم عليه بالسوء. لذلك فإن الأخلاقيات ليست كونية.">Exemple du cours : dans certaines sociétés (hindous, bouddhistes), vénérer les aînés est une marque de respect. Dans d'autres, ce n'est pas fait, sans que ce soit jugé mauvais. C'est pour cela que l'éthique n'est pas universelle.</p>
+</div></section>
+
+<section id="loi"><div class="in">
+  <div class="eyebrow" data-ar="نص قانوني">Texte de loi</div>
+  <h2 data-ar="القانون عدد 84 لسنة 2000 المؤرخ في 24 أوت 2000 المتعلق ببراءات الاختراع">Loi n° 2000-84 du 24 août 2000 relative aux brevets d'invention</h2>
+  <div class="stack" id="loi-list"></div>
+</div></section>
+
+<section id="faq"><div class="in">
+  <div class="eyebrow" data-ar="أسئلة وأجوبة">Questions et réponses</div>
+  <h2 data-ar="الأسئلة الشائعة">Questions fréquentes</h2>
+  <div class="stack" id="faq-list"></div>
+</div></section>
+
+<section id="apropos"><div class="in">
+  <div class="eyebrow" data-ar="المشروع">Le projet</div>
+  <h2 data-ar="حول المشروع">À propos du projet</h2>
+  <p class="lead" data-ar="هذا الموقع مشروع بيداغوجي أُنجز في إطار مادة القانون وأخلاقيات تكنولوجيا المعلومات. يجمع في مسار واحد ما يحتاجه كل شخص يريد بعث مؤسسة ناشئة في تونس: الإجراءات والحقوق والواجبات والعلامات وحماية الفكرة.">Ce site est un projet pédagogique réalisé pour le cours Droit et éthique de l'IT. Il rassemble, dans un parcours unique, ce que doit savoir toute personne qui veut créer une startup en Tunisie : procédures, droits, obligations, labels et protection de l'idée.</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="panel">
+      <h3 style="margin-top:0" data-ar="ما يغطيه الموقع">Ce que couvre le site</h3>
+      <ul class="bul">
+        <li data-ar="القانون والأخلاقيات: التعريفات والفروق">Droit et éthique : définitions et différences</li>
+        <li data-ar="بعث شركة: الصيغ القانونية والمراحل والآجال والكلفة">Création de société : formes juridiques, étapes, délais, coûts</li>
+        <li data-ar="علامة المؤسسة الناشئة: الشروط والإجراءات والامتيازات الـ16">Label Startup : conditions, procédure, 16 avantages</li>
+        <li data-ar="براءة الاختراع: الشروط والإيداع والكلفة والقانون 2000-84 وINNORPI">Brevet d'invention : conditions, dépôt, coûts, loi 2000-84, INNORPI</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0" data-ar="المنهج">Méthode</h3>
+      <ul class="bul">
+        <li data-ar="محتوى الدرس ونص القانون عدد 84 لسنة 2000 ووثيقة براءة الاختراع المسلّمة في الدرس">Contenu du cours, texte de la loi n° 2000-84 et fiche brevet remise en cours</li>
+        <li data-ar="المواقع الرسمية (startup.gov.tn وinnorpi.tn) بتاريخ 20/11/2026">Sites officiels (startup.gov.tn, innorpi.tn) consultés le 20/11/2026</li>
+        <li data-ar="أدلة عملية للآجال والكلفة، وتُذكر هذه الأرقام على أنها تقديرية">Guides pratiques pour les délais et coûts, signalés comme estimations</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0" data-ar="الحدود">Limites</h3>
+      <ul class="bul">
+        <li data-ar="صيغتا SAS وSNC غير مشمولتين">Les formes SAS et SNC ne sont pas couvertes</li>
+        <li data-ar="Startup Act 2.0 لا يزال مشروع قانون">Le Startup Act 2.0 reste un projet de loi</li>
+        <li data-ar="لا يعوّض هذا الموقع استشارة قانونية">Ce site ne remplace pas un conseil juridique</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="sources"><div class="in">
+  <div class="eyebrow" data-ar="مراجع">Références</div>
+  <h2 data-ar="المصادر الرسمية">Sources officielles</h2>
+  <div class="cards">
+    <div class="card"><h4>Startup Tunisia</h4><p data-ar="العلامة، بوابة الترشح، البرامج، الأسئلة الشائعة.">Label, portail de candidature, programmes, FAQ.</p><a class="more" href="https://startup.gov.tn/fr/startup_act/how_to_obtain_the_label" target="_blank" rel="noopener">startup.gov.tn</a></div>
+    <div class="card"><h4>INNORPI</h4><p data-ar="الملكية الصناعية: البراءات والعلامات والرسوم والنماذج.">Propriété industrielle : brevets, marques, dessins et modèles.</p><a class="more" href="https://www.innorpi.tn/" target="_blank" rel="noopener">innorpi.tn</a></div>
+    <div class="card"><h4 data-ar="الإيداع عن بعد لدى INNORPI">Dépôt en ligne INNORPI</h4><p data-ar="البحث عن السوابق والإيداع بإمضاء إلكتروني.">Recherche d'antériorité et dépôt avec signature électronique.</p><a class="more" href="https://efiling.innorpi.tn/" target="_blank" rel="noopener">efiling.innorpi.tn</a></div>
+    <div class="card"><h4 data-ar="الرائد الرسمي (JORT)">Journal officiel (JORT)</h4><p data-ar="النصوص القانونية: مجلة الشركات التجارية، القانون 2000-84.">Textes de loi : Code des sociétés commerciales, loi 2000-84.</p><a class="more" href="https://www.iort.gov.tn/" target="_blank" rel="noopener">iort.gov.tn</a></div>
+  </div>
+</div></section>
+
+</main>
+
+<footer id="contact">
+  <div class="in">
+    <div class="fgrid">
+      <div><h4>Lance ta Startup</h4><p data-ar="مشروع بيداغوجي أُنجز في إطار مادة القانون وأخلاقيات تكنولوجيا المعلومات. هذا الموقع ليس موقعا رسميا.">Projet pédagogique réalisé dans le cadre du cours Droit et éthique de l'IT. Ce site n'est pas un site officiel.</p></div>
+      <div><h4 data-ar="المسار">Parcours</h4><ul><li><a href="#parcours" data-ar="التشخيص">Diagnostic</a></li><li><a href="#etapes" data-ar="مراحل البعث">Étapes de création</a></li><li><a href="#label" data-ar="علامة المؤسسة الناشئة">Label Startup</a></li><li><a href="#brevet" data-ar="براءة الاختراع">Brevet</a></li></ul></div>
+      <div><h4 data-ar="الاتصال بـ INNORPI">Contact INNORPI</h4><ul><li data-ar="نهج المساعدة عدد 8، المدينة الخضراء، 1003 تونس">Rue Assistance n° 8, Cité El Khadra, 1003 Tunis</li><li dir="ltr" style="text-align:start">Tél. 70 168 400</li><li dir="ltr" style="text-align:start">contact@innorpi.tn</li></ul></div>
+    </div>
+    <div class="legal" data-ar="المعلومات مستخرجة من الدرس والقانون عدد 84 لسنة 2000 وموقع startup.gov.tn وأدلة عملية (بتاريخ 20/11/2026). لا تعوّض استشارة قانونية. تحقّق دائما من المبالغ والآجال لدى الإدارات.">Les informations sont issues du cours, de la loi n° 2000-84, de startup.gov.tn et de guides pratiques (consultés le 20/11/2026). Elles ne remplacent pas un conseil juridique. Vérifie toujours les montants et les délais auprès des administrations.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var L = "fr";
+  function t(fr, ar) { return L === "ar" ? ar : fr; }
+  function fmt(n, dec) {
+    var s = n.toFixed(dec === undefined ? 0 : dec).split(".");
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    return s.join(",");
+  }
+
+  /* ---------- État enregistré sur l'appareil ---------- */
+  var KEY = "lance-ta-startup-v2";
+  var DEF = { assoc: "2-6", ape: "non", capital: 1000, poc: "oui", age: "new", ca: "lt", own: "oui", years: 20, claims: 12, prio: false, lab: false, checks: [] };
+  var S = JSON.parse(JSON.stringify(DEF));
+  var lang0 = "fr";
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var o = JSON.parse(raw); Object.keys(DEF).forEach(function (k) { if (o[k] !== undefined) S[k] = o[k]; }); if (o.lang) lang0 = o.lang; }
+  } catch (e) {}
+  function save() { try { var o = JSON.parse(JSON.stringify(S)); o.lang = L; localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------- Traduction du contenu statique ---------- */
+  function applyStatic() {
+    document.documentElement.lang = L;
+    document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+    $$("[data-ar]").forEach(function (el) {
+      if (el.dataset.fr === undefined) el.dataset.fr = el.innerHTML;
+      el.innerHTML = L === "ar" ? el.dataset.ar : el.dataset.fr;
+    });
+    $$("[data-ar-ph]").forEach(function (el) {
+      if (el.dataset.frPh === undefined) el.dataset.frPh = el.getAttribute("placeholder");
+      el.setAttribute("placeholder", L === "ar" ? el.dataset.arPh : el.dataset.frPh);
+    });
+    $$("[data-ar-label]").forEach(function (el) {
+      if (el.dataset.frLabel === undefined) el.dataset.frLabel = el.getAttribute("aria-label");
+      el.setAttribute("aria-label", L === "ar" ? el.dataset.arLabel : el.dataset.frLabel);
+    });
+    $("#langbtn").textContent = L === "ar" ? "Français" : "العربية";
+    $("#langbtn").lang = L === "ar" ? "fr" : "ar";
+  }
+
+  /* ---------- Menu ---------- */
+  var bar = $("#menubar"), burger = $("#burger");
+  burger.addEventListener("click", function () { var on = bar.classList.toggle("show"); burger.setAttribute("aria-expanded", on); });
+  function closeAll(except) {
+    $$(".menu > li.open").forEach(function (li) {
+      if (li !== except) { li.classList.remove("open"); var b = $("button", li); if (b) b.setAttribute("aria-expanded", "false"); }
+    });
+  }
+  $$(".menu > li > button").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var li = btn.parentNode, open = !li.classList.contains("open");
+      closeAll(li); li.classList.toggle("open", open); btn.setAttribute("aria-expanded", open);
+    });
+  });
+  document.addEventListener("click", function () { closeAll(); hideResults(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeAll(); hideResults(); } });
+  $$(".menu a").forEach(function (a) { a.addEventListener("click", function () { closeAll(); bar.classList.remove("show"); burger.setAttribute("aria-expanded", "false"); }); });
+
+  /* ---------- Onglets ---------- */
+  var tabs = $$('[role="tab"]');
+  function selectTab(tb) {
+    tabs.forEach(function (x) { var on = x === tb; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; });
+  }
+  tabs.forEach(function (tb, i) {
+    tb.addEventListener("click", function () { selectTab(tb); });
+    tb.addEventListener("keydown", function (e) {
+      var n = null, d = document.documentElement.dir === "rtl" ? -1 : 1;
+      if (e.key === "ArrowRight") n = tabs[(i + d + tabs.length) % tabs.length];
+      if (e.key === "ArrowLeft") n = tabs[(i - d + tabs.length) % tabs.length];
+      if (n) { selectTab(n); n.focus(); e.preventDefault(); }
+    });
+  });
+
+  /* ---------- Carte mentale ---------- */
+  var MAP = [
+    { side: "L", c: "var(--b1)", title: ["Droit et éthique", "القانون والأخلاقيات"], leaves: [
+      ["Droit : règles assorties de pénalités et de sanctions", "القانون: قواعد مقرونة بخطايا وعقوبات"],
+      ["Loi : cohérente, universelle, publiée, acceptée, appliquée", "القانون: متماسك، كوني، منشور، مقبول، مطبّق"],
+      ["Éthique : principes et valeurs morales, non imposée", "الأخلاقيات: مبادئ وقيم أخلاقية لا تُفرض"],
+      ["Éthique : non universelle et non publiée", "الأخلاقيات: غير كونية وغير منشورة"] ] },
+    { side: "L", c: "var(--b2)", title: ["Conditions du label", "شروط العلامة"], leaves: [
+      ["Créée depuis moins de 8 ans", "مؤسسة منذ أقل من 8 سنوات"],
+      ["Chiffre d'affaires et bilan inférieurs à 30 MDT", "رقم المعاملات والموازنة أقل من 30 م.د"],
+      ["Capital détenu aux 2/3 par des personnes physiques", "ثلثا رأس المال بحوزة أشخاص طبيعيين"],
+      ["Créativité, innovation, forte valeur ajoutée", "إبداع وابتكار وقيمة مضافة عالية"],
+      ["Nouvelles technologies et compétitivité", "تكنولوجيات حديثة وقدرة تنافسية"],
+      ["Business model et fort potentiel de croissance", "نموذج اقتصادي وإمكانات نمو هامة"] ] },
+    { side: "L", c: "var(--b3)", title: ["Procédure du label", "إجراءات العلامة"], leaves: [
+      ["1. Inscription sur le portail, dossier en ligne", "1. التسجيل بالبوابة وإعداد الملف عن بعد"],
+      ["2. Soumission en session ouverte (100 TD)", "2. الإيداع في دورة مفتوحة (100 د.ت)"],
+      ["3. Examen : concept, business model, pitch, POC", "3. الدراسة: الفكرة، النموذج، العرض، POC"],
+      ["4. Vote : 5 avis favorables minimum", "4. التصويت: 5 آراء إيجابية على الأقل"],
+      ["5. Pré-label : 6 mois pour créer la société", "5. علامة أولية: 6 أشهر لبعث الشركة"] ] },
+    { side: "R", c: "var(--b4)", title: ["Avantages startup", "امتيازات المؤسسة الناشئة"], leaves: [
+      ["Fondateurs : congé d'un an, SIVP, bourse de vie", "المؤسسون: عطلة سنة، SIVP، منحة عيش"],
+      ["Exonération d'IS et de charges CNSS jusqu'au label", "إعفاء من ضريبة الشركات وأعباء CNSS إلى حين العلامة"],
+      ["Investisseurs : abattement fiscal, plus-value exonérée", "المستثمرون: طرح جبائي وإعفاء فائض القيمة"],
+      ["Financement : OCA, fonds de garantie de 30 %", "التمويل: OCA وصندوق ضمان بنسبة 30%"],
+      ["Marchés publics (20 %), carte technologique 100 000 DT", "الصفقات العمومية (20%)، بطاقة تكنولوجية 100 ألف د.ت"],
+      ["Compte en devises, homologation et douane simplifiées", "حساب بالعملة ومصادقة وديوانة مبسّطتان"],
+      ["Brevets pris en charge (INNORPI et international)", "تكفّل الدولة بالبراءات (INNORPI ودوليا)"] ] },
+    { side: "R", c: "var(--b5)", title: ["Brevet d'invention", "براءة الاختراع"], leaves: [
+      ["Titre de propriété industrielle : droit exclusif temporaire", "سند ملكية صناعية: حق حصري ومؤقت"],
+      ["3 conditions : nouveauté, inventivité, application industrielle", "3 شروط: الجِدّة، النشاط الاختراعي، التطبيق الصناعي"],
+      ["Exclus : logiciels, théories scientifiques, méthodes médicales", "مستثناة: البرمجيات والنظريات العلمية والطرق الطبية"],
+      ["Dépôt à l'INNORPI en arabe, français ou anglais", "الإيداع لدى INNORPI بالعربية أو الفرنسية أو الإنجليزية"],
+      ["Durée : 20 ans à partir du dépôt, annuités à payer", "المدة: 20 سنة من الإيداع مع دفع المعاليم السنوية"],
+      ["Dépôt et 1re annuité : 167,600 DT TTC", "الإيداع والمعلوم الأول: 167,600 د.ت مع الأداءات"] ] },
+    { side: "R", c: "var(--b6)", title: ["INNORPI et loi sur les brevets", "INNORPI وقانون البراءات"], leaves: [
+      ["INNORPI : organisme chargé de la propriété industrielle", "INNORPI: الهيكل المكلّف بالملكية الصناعية"],
+      ["Recherche d'antériorité, puis dépôt en ligne (e-filing)", "البحث عن السوابق ثم الإيداع عن بعد"],
+      ["Loi n° 2000-84 du 24 août 2000", "القانون عدد 84 لسنة 2000 المؤرخ في 24 أوت 2000"],
+      ["Exploiter : 4 ans après le dépôt ou 3 ans après la délivrance", "الاستغلال: 4 سنوات بعد الإيداع أو 3 سنوات بعد التسليم"],
+      ["Contrefaçon : amende de 5 000 à 50 000 DT", "التقليد: خطية من 5000 إلى 50000 د.ت"] ] }
+  ];
+  function renderMap() {
+    var NS = "http://www.w3.org/2000/svg";
+    var W = 1200, PAD = 20, LW = 244, LH = 46, PITCH = 54, GG = 16, BW = 164, BH = 54, CW = 176, CH = 84, G1 = 52, G2 = 38, cx = W / 2;
+    var sides = { L: [], R: [] };
+    MAP.forEach(function (b) { sides[b.side].push(b); });
+    function sh(arr) { return arr.reduce(function (s, b) { return s + b.leaves.length; }, 0) * PITCH + (arr.length - 1) * GG; }
+    var H = Math.max(sh(sides.L), sh(sides.R)) + PAD * 2, cy = H / 2;
+    var svg = $("#map");
+    svg.innerHTML = "";
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var paths = document.createElementNS(NS, "g"), nodes = document.createElementNS(NS, "g");
+    svg.appendChild(paths); svg.appendChild(nodes);
+    var i = L === "ar" ? 1 : 0, seqP = 0, seqN = 0;
+    function curve(x1, y1, x2, y2, c) {
+      var p = document.createElementNS(NS, "path"), xm = (x1 + x2) / 2;
+      p.setAttribute("pathLength", "1"); p.style.setProperty("--i", seqP++);
+      p.setAttribute("d", "M" + x1 + " " + y1 + " C" + xm + " " + y1 + ", " + xm + " " + y2 + ", " + x2 + " " + y2);
+      p.setAttribute("fill", "none"); p.setAttribute("stroke", c); p.setAttribute("stroke-width", "2"); p.setAttribute("stroke-opacity", "0.75");
+      paths.appendChild(p);
+    }
+    function node(x, y, w, h, cls, text, c) {
+      var fo = document.createElementNS(NS, "foreignObject");
+      fo.setAttribute("x", x); fo.setAttribute("y", y); fo.setAttribute("width", w); fo.setAttribute("height", h);
+      var d = document.createElement("div"); d.className = cls; if (c) d.style.setProperty("--c", c); d.style.setProperty("--i", seqN++); d.textContent = text;
+      fo.appendChild(d); nodes.appendChild(fo);
+    }
+    node(cx - CW / 2, cy - CH / 2, CW, CH, "cnode", t("Startup et brevet en Tunisie", "المؤسسة الناشئة والبراءة في تونس"));
+    ["L", "R"].forEach(function (s) {
+      var dir = s === "L" ? -1 : 1, arr = sides[s], y = (H - sh(arr)) / 2;
+      arr.forEach(function (b) {
+        var n = b.leaves.length, by = y + (n * PITCH) / 2;
+        var bx = dir === 1 ? cx + CW / 2 + G1 : cx - CW / 2 - G1 - BW;
+        var near = dir === 1 ? bx : bx + BW, far = dir === 1 ? bx + BW : bx;
+        curve(cx + (dir * CW) / 2, cy, near, by, b.c);
+        b.leaves.forEach(function (lf, k) {
+          var lyc = y + k * PITCH + PITCH / 2, ln = far + dir * G2, lx = dir === 1 ? ln : ln - LW;
+          curve(far, by, ln, lyc, b.c);
+          node(lx, lyc - LH / 2, LW, LH, "leaf", lf[i], b.c);
+        });
+        node(bx, by - BH / 2, BW, BH, "bnode", b.title[i], b.c);
+        y += n * PITCH + GG;
+      });
+    });
+  }
+
+  /* ---------- Diagnostic ---------- */
+  var form = $("#diag"), out = $("#diag-out");
+  function val(name) { var e = form.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : null; }
+  function readForm() {
+    S.assoc = val("assoc"); S.ape = val("ape"); S.capital = parseFloat($("#capital").value) || 0;
+    S.poc = val("poc"); S.age = val("age"); S.ca = val("ca"); S.own = val("own");
+  }
+  function writeForm() {
+    ["assoc", "ape", "poc", "age", "ca", "own"].forEach(function (n) {
+      var e = form.querySelector('input[name="' + n + '"][value="' + S[n] + '"]'); if (e) e.checked = true;
+    });
+    $("#capital").value = S.capital;
+    $("#years").value = S.years; $("#claims").value = S.claims; $("#prio").checked = !!S.prio; $("#lab").checked = !!S.lab;
+  }
+  function diagnose() {
+    var assoc = S.assoc, ape = S.ape === "oui", cap = S.capital;
+    var forme, minCap, assocTxt, delai, why, alerts = [];
+    var d1 = t("15 à 30 jours", "15 إلى 30 يوما"), d2 = t("30 à 45 jours", "30 إلى 45 يوما");
+    if (ape) {
+      forme = "SA"; minCap = 50000; assocTxt = t("7 actionnaires minimum", "7 مساهمين على الأقل"); delai = d2;
+      why = t("L'appel public à l'épargne impose une société anonyme avec au moins 7 actionnaires et un capital de 50 000 TND.", "اللجوء العلني للادخار يفرض شركة خفية الاسم بسبعة مساهمين على الأقل ورأس مال 50 000 د.ت.");
+      if (assoc === "1" || assoc === "2-6") alerts.push(["bad", t("Avec " + (assoc === "1" ? "un seul associé" : "2 à 6 associés") + ", une SA n'est pas possible : il faut au moins 7 actionnaires.", "مع " + (assoc === "1" ? "شريك وحيد" : "2 إلى 6 شركاء") + "، لا يمكن بعث شركة خفية الاسم: يلزم 7 مساهمين على الأقل.")]);
+    } else if (assoc === "1") {
+      forme = "SUARL"; minCap = 1000; assocTxt = t("1 associé unique", "شريك وحيد"); delai = d1;
+      why = t("Un seul fondateur : la SUARL limite la responsabilité à l'apport, avec un capital minimum de 1 000 TND.", "مؤسس وحيد: تحدّد SUARL المسؤولية في حدود الحصة، برأس مال أدنى 1 000 د.ت.");
+    } else if (assoc === "50+") {
+      forme = "SA"; minCap = 5000; assocTxt = t("7 actionnaires minimum", "7 مساهمين على الأقل"); delai = d2;
+      why = t("Une SARL est limitée à 50 associés : au-delà, la forme adaptée est la société anonyme.", "تقتصر SARL على 50 شريكا: ما فوق ذلك الصيغة الملائمة هي الشركة خفية الاسم.");
+    } else if (assoc === "7-50") {
+      forme = "SARL"; minCap = 1000; assocTxt = t("2 à 50 associés", "من 2 إلى 50 شريكا"); delai = d1;
+      why = t("Entre 7 et 50 associés, la SARL reste possible et plus légère. La SA devient utile pour lever des fonds auprès de nombreux actionnaires.", "بين 7 و50 شريكا تبقى SARL ممكنة وأخف. تصبح SA مفيدة لجمع أموال من عدد كبير من المساهمين.");
+      alerts.push(["warn", t("Une SA (5 000 TND minimum, 7 actionnaires) est aussi possible si tu prévois une levée de fonds importante.", "يمكن أيضا بعث SA (رأس مال أدنى 5 000 د.ت و7 مساهمين) إذا كنت تعتزم جمع تمويل هام.")]);
+    } else {
+      forme = "SARL"; minCap = 1000; assocTxt = t("2 à 50 associés", "من 2 إلى 50 شريكا"); delai = d1;
+      why = t("Une petite équipe de fondateurs : la SARL limite la responsabilité et demande un capital minimum de 1 000 TND.", "فريق صغير من المؤسسين: تحدّد SARL المسؤولية وتتطلب رأس مال أدنى 1 000 د.ت.");
+    }
+    var cur = t("TND", "د.ت");
+    if (cap < minCap) alerts.push(["bad", t("Capital insuffisant : le minimum pour une " + forme + " est de " + fmt(minCap) + " TND, tu as indiqué " + fmt(cap) + " TND.", "رأس المال غير كافٍ: الحد الأدنى لـ" + forme + " هو " + fmt(minCap) + " د.ت، وقد أدخلت " + fmt(cap) + " د.ت.")]);
+    else alerts.push(["ok", t("Capital suffisant pour une " + forme + " (minimum " + fmt(minCap) + " TND).", "رأس المال كافٍ لـ" + forme + " (الحد الأدنى " + fmt(minCap) + " د.ت).")]);
+
+    var miss = [];
+    if (S.age === "ge8") miss.push(t("La société doit avoir moins de 8 ans", "يجب أن تكون الشركة قد بُعثت منذ أقل من 8 سنوات"));
+    if (S.ca === "ge") miss.push(t("Chiffre d'affaires et bilan doivent rester sous 30 MDT", "يجب أن يبقى رقم المعاملات والموازنة دون 30 م.د"));
+    if (S.own === "non") miss.push(t("Le capital doit être détenu aux 2/3 par des personnes physiques", "يجب أن يكون ثلثا رأس المال بحوزة أشخاص طبيعيين"));
+    if (S.poc === "non") miss.push(t("Un prototype ou POC est le minimum exigé à l'examen", "النموذج الأولي (POC) هو الحد الأدنى المطلوب عند الدراسة"));
+    var labelHtml;
+    if (!miss.length) {
+      labelHtml = '<span class="pill ok">' + t("Profil compatible", "ملف مطابق") + '</span><p style="margin:8px 0 0;font-size:0.93rem">' +
+        (S.age === "new"
+          ? t("Tes réponses respectent les conditions du cours. La société n'existe pas encore : tu peux candidater avec un POC pour obtenir un pré-label, puis tu as 6 mois pour la créer.", "إجاباتك تحترم شروط الدرس. الشركة لم تُبعث بعد: يمكنك الترشح بنموذج أولي (POC) للحصول على علامة أولية، ثم لديك 6 أشهر لبعثها.")
+          : t("Tes réponses respectent les conditions du cours. Tu peux candidater pendant une session de labellisation (100 TD).", "إجاباتك تحترم شروط الدرس. يمكنك الترشح خلال دورة منح العلامة (100 د.ت).")) + "</p>";
+    } else {
+      labelHtml = '<span class="pill warn">' + t("À corriger avant de candidater", "يلزم التصحيح قبل الترشح") + '</span><ul class="bul" style="font-size:0.93rem">' + miss.map(function (m) { return "<li>" + m + "</li>"; }).join("") + "</ul>";
+    }
+
+    var items = [
+      [t("Réserver la dénomination au RNE", "حجز التسمية الاجتماعية بالسجل الوطني للمؤسسات"), t("24 à 48 h, valable 6 mois", "24 إلى 48 ساعة، صالحة 6 أشهر")],
+      [t("Rédiger les statuts ", "تحرير القانون الأساسي لـ") + forme, t("Avocat, 300 à 800 TND (estimé)", "محامٍ، 300 إلى 800 د.ت (تقديري)")],
+      [t("Déposer " + fmt(Math.max(cap, minCap)) + " TND en banque", "إيداع " + fmt(Math.max(cap, minCap)) + " د.ت بالبنك"), t("Attestation de libération du capital", "شهادة تحرير رأس المال")],
+      [t("Enregistrer et immatriculer au RNE", "تسجيل وترسيم بالسجل الوطني للمؤسسات"), t("5 à 10 jours ouvrables", "5 إلى 10 أيام عمل")],
+      [t("Obtenir le matricule fiscal", "الحصول على المعرّف الجبائي"), t("15 jours maximum", "15 يوما على أقصى تقدير")],
+      [t("S'affilier à la CNSS si recrutement", "الانخراط بـ CNSS عند الانتداب"), t("Dans les 30 jours", "في أجل 30 يوما")]
+    ];
+    out.innerHTML =
+      "<h3>" + t("Forme recommandée", "الصيغة المقترحة") + "</h3>" +
+      '<div class="bigform" dir="ltr" style="text-align:start">' + forme + "</div>" +
+      '<p style="margin:8px 0 0">' + why + "</p>" +
+      '<dl class="kv"><dt>' + t("Associés", "الشركاء") + "</dt><dd>" + assocTxt + "</dd><dt>" + t("Capital minimum", "رأس المال الأدنى") + "</dt><dd>" + fmt(minCap) + " " + cur + "</dd><dt>" + t("Délai moyen", "الأجل المتوسط") + "</dt><dd>" + delai + "</dd></dl>" +
+      '<div class="alerts">' + alerts.map(function (a) { return '<div class="a-' + a[0] + '">' + a[1] + "</div>"; }).join("") + "</div>" +
+      "<h3>" + t("Éligibilité au label (conditions du cours)", "الأهلية للحصول على العلامة (شروط الدرس)") + "</h3>" + labelHtml +
+      "<h3>" + t("Ma checklist", "قائمة مهامي") + "</h3>" +
+      '<div class="prog"><span id="pgtxt"></span><div class="bar"><i id="pgbar"></i></div></div>' +
+      '<ul class="check">' + items.map(function (c, k) {
+        return '<li><input type="checkbox" id="ck' + k + '"' + (S.checks[k] ? " checked" : "") + '><label for="ck' + k + '">' + c[0] + '<span class="meta">' + c[1] + "</span></label></li>";
+      }).join("") + "</ul>" +
+      '<p style="font-size:0.85rem;color:var(--muted);margin:10px 0 0">' + t("Budget estimé hors capital : 620 à 1 370 TND.", "الميزانية التقديرية دون رأس المال: من 620 إلى 1 370 د.ت.") + "</p>";
+    function progress() {
+      var n = S.checks.filter(Boolean).length;
+      $("#pgtxt").textContent = t("Progression : ", "التقدّم: ") + n + "/" + items.length;
+      $("#pgbar").style.width = Math.round((n / items.length) * 100) + "%";
+    }
+    $$("#diag-out .check input").forEach(function (cb, k) {
+      cb.addEventListener("change", function () { S.checks[k] = cb.checked; save(); progress(); });
+    });
+    progress();
+  }
+  form.addEventListener("input", function () { readForm(); save(); diagnose(); });
+  form.addEventListener("change", function () { readForm(); save(); diagnose(); });
+
+  /* ---------- Calculateur ---------- */
+  var cform = $("#calc"), cout = $("#calc-out");
+  function calc() {
+    var yrs = Math.min(20, Math.max(1, parseInt($("#years").value, 10) || 1));
+    var claims = Math.max(1, parseInt($("#claims").value, 10) || 1);
+    var prio = $("#prio").checked, lab = $("#lab").checked;
+    S.years = yrs; S.claims = claims; S.prio = prio; S.lab = lab;
+    var rows = [[t("Dépôt et première annuité", "الإيداع والمعلوم السنوي الأول"), 167.6]];
+    [[2, 5, 60.5], [6, 10, 155.7], [11, 15, 316.35], [16, 20, 596.4]].forEach(function (b) {
+      var to = Math.min(b[1], yrs);
+      if (to >= b[0]) rows.push([t("Annuités ", "المعاليم السنوية ") + b[0] + (to > b[0] ? t(" à ", " إلى ") + to : "") + " (" + (to - b[0] + 1) + " × " + fmt(b[2], 3) + ")", (to - b[0] + 1) * b[2]]);
+    });
+    if (claims > 10) rows.push([t("Revendications 11 à ", "المطالب من 11 إلى ") + claims + " (" + (claims - 10) + " × 36,100)", (claims - 10) * 36.1]);
+    if (prio) rows.push([t("Redevance de priorité", "معلوم الأولوية"), 36.1]);
+    var total = rows.reduce(function (s, r) { return s + r[1]; }, 0);
+    var html = "<h3>" + t("Coût estimé", "الكلفة التقديرية") + '</h3><div class="tablewrap" style="box-shadow:none"><table><tbody>' +
+      rows.map(function (r) { return "<tr><td>" + r[0] + '</td><td class="n">' + fmt(r[1], 3) + "</td></tr>"; }).join("") +
+      "<tr><td><strong>" + t("Total (TND, TTC)", "المجموع (د.ت، مع احتساب الأداءات)") + '</strong></td><td class="n"><strong>' + fmt(total, 3) + "</strong></td></tr></tbody></table></div>";
+    html += lab
+      ? '<div class="alerts"><div class="a-ok">' + t("Startup labellisée : l'État prend en charge l'enregistrement et les dépôts de brevets (avantage n° 4 du cours). Reste à charge estimé : 0 TND, sous réserve des conditions de la prise en charge.", "مؤسسة ناشئة حاصلة على العلامة: تتكفل الدولة بتسجيل وإيداع البراءات (الامتياز رقم 4 في الدرس). المبلغ المتبقي تقديريا: 0 د.ت، مع مراعاة شروط التكفّل.") + "</div></div>"
+      : '<div class="alerts"><div class="a-warn">' + t("Avec le label Startup, ces frais sont pris en charge selon le cours.", "مع علامة المؤسسة الناشئة، تُتحمّل هذه المصاريف حسب الدرس.") + "</div></div>";
+    html += '<p style="font-size:0.85rem;color:var(--muted);margin:8px 0 0">' + t("Montants de la fiche : dépôt et 1re annuité 167,600 ; annuités 60,500 (2 à 5), 155,700 (6 à 10), 316,350 (11 à 15), 596,400 (16 à 20) ; revendication à partir de la 11e 36,100 ; priorité 36,100.", "مبالغ الوثيقة: الإيداع والمعلوم الأول 167,600؛ المعاليم 60,500 (من 2 إلى 5)، 155,700 (من 6 إلى 10)، 316,350 (من 11 إلى 15)، 596,400 (من 16 إلى 20)؛ المطلب بداية من الحادي عشر 36,100؛ الأولوية 36,100.") + "</p>";
+    cout.innerHTML = html;
+  }
+  cform.addEventListener("input", function () { calc(); save(); });
+  cform.addEventListener("change", function () { calc(); save(); });
+
+  /* ---------- Avantages ---------- */
+  var ADVF = "all";
+  var CATS = [["all", "Tous (16)", "الكل (16)"], ["fond", "Fondateurs", "المؤسسون"], ["fisc", "Fiscal et social", "الجباية والضمان الاجتماعي"], ["fin", "Financement", "التمويل"], ["mar", "Marchés et export", "الصفقات والتصدير"], ["pi", "Propriété intellectuelle", "الملكية الفكرية"]];
+  var ADV = [
+    ["fond", "Congé pour création de startup", "عطلة بعث مؤسسة ناشئة", "Salarié avec plus de 3 ans d'ancienneté : congé d'un an, renouvelable une fois. Dans une entreprise privée de moins de 100 salariés, l'accord du représentant légal est nécessaire.", "الأجير الذي له أكثر من 3 سنوات أقدمية: عطلة لمدة سنة قابلة للتجديد مرة واحدة. في الشركات الخاصة التي تشغّل أقل من 100 أجير، يلزم موافقة الممثل القانوني."],
+    ["fond", "Maintien des programmes d'emploi", "الإبقاء على برامج التشغيل", "Les diplômés qui lancent une startup ou en rejoignent une comme salariés gardent l'accès aux programmes d'emploi, dont le SIVP.", "يواصل خريجو الجامعات الذين يبعثون مؤسسة ناشئة أو ينضمون إليها كأجراء الاستفادة من برامج التشغيل، ومنها SIVP."],
+    ["fond", "Bourse de startup", "منحة المؤسسة الناشئة", "Bourse de vie pendant la première année, pour 3 fondateurs. Montant standard pour les non-salariés, calculé sur le revenu moyen antérieur pour les anciens salariés.", "منحة عيش خلال السنة الأولى لـ3 مؤسسين. مبلغ موحّد لغير الأجراء ومحتسب على معدل الدخل السابق للأجراء السابقين."],
+    ["pi", "Prise en charge des brevets", "تكفّل الدولة بالبراءات", "L'État prend en charge l'enregistrement et les dépôts de brevets à l'INNORPI et à l'international.", "تتكفّل الدولة بتسجيل وإيداع البراءات لدى INNORPI وعلى الصعيد الدولي."],
+    ["fisc", "Absence de charges salariales et patronales", "انعدام الأعباء الاجتماعية", "Exonération des charges, CNSS comprise, jusqu'à la labellisation.", "إعفاء من الأعباء على الأجر وعلى المؤجر، بما فيها أعباء CNSS، إلى حين الحصول على العلامة."],
+    ["fisc", "Abattement fiscal pour les investisseurs", "طرح جبائي للمستثمرين", "Déduction de la totalité de la souscription au capital, dans la limite du revenu ou du bénéfice imposable.", "طرح كامل مبلغ الاكتتاب في رأس المال في حدود الدخل أو الربح الخاضع للضريبة."],
+    ["fisc", "Exonération d'impôt sur les sociétés", "إعفاء من الضريبة على الشركات", "Jusqu'à la labellisation.", "إلى حين الحصول على العلامة."],
+    ["fisc", "Exonération d'impôt sur la plus-value", "إعفاء من الضريبة على فائض القيمة", "Exonération totale de la plus-value sur les investissements dans les startups.", "إعفاء كلي من فائض القيمة على الاستثمارات في المؤسسات الناشئة."],
+    ["fin", "Utilisation des OCA", "استعمال OCA", "Émission d'obligations convertibles en actions, quels que soient les délais d'option pour la conversion.", "إصدار سندات قابلة للتحويل إلى أسهم مهما كانت آجال خيار التحويل."],
+    ["fin", "Valorisation des apports", "تقييم الحصص", "En cas d'apport en nature, la startup désigne elle-même ses commissaires aux apports.", "عند الحصص العينية، تعيّن المؤسسة الناشئة بنفسها مراقبي الحصص."],
+    ["fin", "Fonds de garantie", "صندوق الضمان", "Garantit 30 % des participations des organismes d'investissement collectifs. Géré par la SOTUGAR, non cumulable avec le Fonds National de Garantie, uniquement en cas de liquidation amiable.", "يضمن 30% من مساهمات هياكل التوظيف الجماعي. تديره SOTUGAR، غير قابل للجمع مع الصندوق الوطني للضمان، ولا يتدخل إلا عند التصفية الودية."],
+    ["mar", "Marchés publics", "الصفقات العمومية", "Les startups sont des petites entreprises (art. 20 du décret 2014-1039) : tout acheteur public réserve 20 % du montant annuel de ses marchés aux petites entreprises.", "تُعتبر المؤسسات الناشئة مؤسسات صغرى (الفصل 20 من الأمر 2014-1039): يخصص كل مشترٍ عمومي 20% من مبلغ صفقاته السنوي للمؤسسات الصغرى."],
+    ["mar", "Carte technologique", "البطاقة التكنولوجية", "Plafond de 100 000 dinars par an.", "سقف 100 ألف دينار سنويا."],
+    ["mar", "Compte spécial en devises", "حساب خاص بالعملة الأجنبية", "Alimenté librement (capital, quasi-capital, chiffre d'affaires en devises) ; avoirs utilisables pour acquérir des biens, créer des filiales ou prendre des participations à l'étranger.", "يموَّل بحرية (رأس مال، شبه رأس مال، رقم معاملات بالعملة)، ويمكن استعمال الأرصدة لاقتناء أصول أو بعث فروع أو أخذ مساهمات بالخارج."],
+    ["mar", "Homologation simplifiée", "مصادقة مبسّطة", "Dispense des procédures d'homologation et de contrôle technique CERT et ANCE à l'importation.", "إعفاء من إجراءات المصادقة والمراقبة الفنية CERT وANCE عند التوريد."],
+    ["mar", "Procédures douanières", "الإجراءات الديوانية", "Les startups sont des opérateurs économiques agréés au sens du Code des douanes.", "المؤسسات الناشئة «متعاملون اقتصاديون معتمدون» بمقتضى مجلة الديوانة."]
+  ];
+  function renderAdv() {
+    var i = L === "ar" ? 1 : 0;
+    $("#chips").innerHTML = CATS.map(function (c) { return '<button type="button" aria-pressed="' + (c[0] === ADVF) + '" data-f="' + c[0] + '">' + (i ? c[2] : c[1]) + "</button>"; }).join("");
+    $$("#chips button").forEach(function (b) { b.addEventListener("click", function () { ADVF = b.dataset.f; renderAdv(); }); });
+    $("#adv").innerHTML = ADV.map(function (a, k) {
+      return (ADVF === "all" || a[0] === ADVF) ? '<tr><td class="n">' + (k + 1) + "</td><td><strong>" + (i ? a[2] : a[1]) + "</strong></td><td>" + (i ? a[4] : a[3]) + "</td></tr>" : "";
+    }).join("");
+  }
+
+  /* ---------- Loi et FAQ ---------- */
+  var LOI = [
+    ["Inventions brevetables et droit au brevet (art. 1 à 8)", "الاختراعات القابلة للحماية والحق في البراءة (الفصول 1 إلى 8)", "Nouveauté, activité inventive, application industrielle (art. 2, 4, 5, 6). Le droit au brevet appartient à l'inventeur ou à ses ayants droit. Si plusieurs personnes ont fait la même invention indépendamment, il revient à celle qui a déposé en premier (art. 7).", "الجِدّة والنشاط الاختراعي والتطبيق الصناعي (الفصول 2 و4 و5 و6). الحق في البراءة للمخترع أو لمن آلت إليه حقوقه. إذا توصل عدة أشخاص إلى نفس الاختراع بصفة مستقلة، فالحق لمن أودع أولا (الفصل 7)."],
+    ["Inventions de salariés (art. 9 à 18)", "اختراعات الأجراء (الفصول 9 إلى 18)", "L'invention faite dans le cadre d'un contrat de travail comportant une mission inventive appartient à l'employeur. L'employé inventeur a droit à une compensation équitable (art. 13). L'employeur dispose de 4 mois pour revendiquer certaines inventions.", "الاختراع المنجز في إطار عقد شغل يتضمن مهمة اختراعية يعود للمؤجر. وللأجير المخترع الحق في تعويض عادل (الفصل 13). وللمؤجر 4 أشهر للمطالبة ببعض الاختراعات."],
+    ["Dépôt, examen et publication (art. 20 à 31)", "الإيداع والفحص والنشر (الفصول 20 إلى 31)", "Dépôt auprès de l'organisme chargé de la propriété industrielle, en arabe, français ou anglais (art. 22). Examen de forme puis de fond, avec 3 mois pour régulariser (art. 29, 30). Publication dans les 18 mois à compter du dépôt (art. 31).", "يُودع المطلب لدى الهيكل المكلف بالملكية الصناعية بالعربية أو الفرنسية أو الإنجليزية (الفصل 22). فحص شكلي ثم أصلي مع 3 أشهر للتسوية (الفصلان 29 و30). النشر في أجل 18 شهرا من تاريخ الإيداع (الفصل 31)."],
+    ["Délivrance, durée et recours (art. 33 à 41)", "التسليم والمدة والطعن (الفصول 33 إلى 41)", "Délivrance si aucune action en justice n'est introduite dans les 2 mois suivant la publication (art. 33). Durée de 20 ans à compter du dépôt (art. 36). Registre national des brevets (art. 37). Recours devant le tribunal dans un mois (art. 40).", "تُسلَّم البراءة إذا لم تُرفع أي دعوى في أجل شهرين من النشر (الفصل 33). المدة 20 سنة من تاريخ الإيداع (الفصل 36). السجل الوطني للبراءات (الفصل 37). الطعن أمام المحكمة في أجل شهر (الفصل 40)."],
+    ["Droits et obligations du titulaire (art. 46 à 53)", "حقوق صاحب البراءة وواجباته (الفصول 46 إلى 53)", "Droit exclusif d'exploitation (art. 46). Obligation d'exploiter dans les 4 ans du dépôt ou 3 ans de la délivrance, le délai le plus long s'appliquant (art. 51). Redevances annuelles avec 6 mois de grâce (art. 52).", "حق حصري في الاستغلال (الفصل 46). واجب الاستغلال في أجل 4 سنوات من الإيداع أو 3 سنوات من التسليم، ويُعتمد الأجل الأطول (الفصل 51). معاليم سنوية مع مهلة 6 أشهر (الفصل 52)."],
+    ["Nullité, déchéance, cession et licences (art. 54 à 81)", "البطلان وسقوط الحق والتفويت والرخص (الفصول 54 إلى 81)", "Déchéance en cas d'annuité impayée, avec recours en restauration dans les 3 mois (art. 60, 61). Cession et licence par écrit, inscrites au registre (art. 62 à 68). Licences obligatoires si l'invention n'est pas exploitée (art. 69 à 77) et licences d'office pour l'économie nationale ou la santé publique (art. 78 à 81).", "سقوط الحق عند عدم دفع المعلوم السنوي، مع إمكانية طلب الاسترجاع في 3 أشهر (الفصلان 60 و61). التفويت والرخصة كتابيا مع التسجيل بالسجل (الفصول 62 إلى 68). رخص إجبارية عند عدم استغلال الاختراع (الفصول 69 إلى 77) ورخص تلقائية لفائدة الاقتصاد الوطني أو الصحة العامة (الفصول 78 إلى 81)."],
+    ["Contrefaçon et sanctions (art. 82 à 99)", "التقليد والعقوبات (الفصول 82 إلى 99)", "Toute atteinte aux droits du titulaire est un délit de contrefaçon : amende de 5 000 à 50 000 dinars, et en cas de récidive un à six mois de prison avec amende doublée (art. 83). Action civile prescrite par 3 ans (art. 88). Mesures de suspension en douane possibles (art. 91 à 99).", "كل مساس بحقوق صاحب البراءة جنحة تقليد: خطية من 5000 إلى 50000 دينار، وعند العود سجن من شهر إلى ستة أشهر مع مضاعفة الخطية (الفصل 83). تتقادم الدعوى المدنية بـ3 سنوات (الفصل 88). إجراءات تعليق الإجراءات الديوانية ممكنة (الفصول 91 إلى 99)."]
+  ];
+  var FAQ = [
+    ["Quelle différence entre SUARL et SARL ?", "ما الفرق بين SUARL وSARL؟", "Une SUARL a un associé unique, une SARL a de 2 à 50 associés. Le capital minimum est de 1 000 TND pour les deux.", "في SUARL شريك وحيد، وفي SARL من 2 إلى 50 شريكا. رأس المال الأدنى 1 000 د.ت للصيغتين."],
+    ["Combien de temps faut-il pour créer une société ?", "كم يستغرق بعث شركة؟", "En moyenne 15 à 30 jours pour une SUARL ou une SARL, et 30 à 45 jours pour une SA (estimations d'un guide pratique).", "في المتوسط 15 إلى 30 يوما لـSUARL أو SARL، و30 إلى 45 يوما لـSA (تقديرات من دليل عملي)."],
+    ["Qu'est-ce que le RNE ?", "ما هو السجل الوطني للمؤسسات؟", "Le Registre National des Entreprises, institué par la loi n° 2018-52. L'immatriculation donne la personnalité juridique à la société.", "السجل الوطني للمؤسسات أُحدث بالقانون عدد 52 لسنة 2018. والترسيم به يمنح الشركة الشخصية القانونية."],
+    ["Un logiciel peut-il être breveté ?", "هل يمكن حماية برمجية ببراءة؟", "Selon l'article 2 de la loi n° 2000-84, les logiciels en tant que tels ne sont pas considérés comme des inventions. Pense à protéger la marque et le nom, et vérifie avec l'INNORPI.", "وفق الفصل 2 من القانون عدد 84 لسنة 2000، لا تُعدّ البرمجيات في حدّ ذاتها اختراعات. فكّر في حماية العلامة والاسم وتحقّق لدى INNORPI."],
+    ["Combien de temps dure un brevet ?", "كم مدة البراءة؟", "20 ans à compter du dépôt, à condition de payer chaque année l'annuité. En cas de retard, 6 mois de grâce avec une surtaxe, puis déchéance.", "20 سنة من الإيداع، بشرط دفع المعلوم السنوي كل سنة. عند التأخير تُمنح مهلة 6 أشهر مع خطية تأخير، ثم يسقط الحق."],
+    ["Un étranger peut-il déposer un brevet en Tunisie ?", "هل يمكن لأجنبي إيداع براءة في تونس؟", "Oui, quelle que soit sa nationalité. Un non-résident doit passer par un mandataire domicilié en Tunisie, muni d'un pouvoir signé.", "نعم، مهما كانت جنسيته. على غير المقيم المرور عبر وكيل مقيم بتونس يحمل توكيلا موقّعا."],
+    ["Le label Startup est-il automatique ?", "هل العلامة تُمنح تلقائيا؟", "Non. Il faut candidater sur le portail pendant une session ouverte (100 TD) et obtenir au moins 5 avis favorables.", "لا. يجب الترشح عبر البوابة خلال دورة مفتوحة (100 د.ت) والحصول على 5 آراء إيجابية على الأقل."]
+  ];
+  function renderDetails(id, data) {
+    var i = L === "ar" ? 1 : 0;
+    $(id).innerHTML = data.map(function (d) {
+      return "<details><summary>" + (i ? d[1] : d[0]) + '</summary><div class="body">' + (i ? d[3] : d[2]) + "</div></details>";
+    }).join("");
+  }
+
+  /* ---------- Recherche ---------- */
+  var IDX = [
+    ["parcours", "Diagnostic de ma forme juridique", "تشخيص الصيغة القانونية", "forme juridique suarl sarl sa capital associés checklist شركة رأس المال شركاء"],
+    ["formes", "Comparer SUARL, SARL et SA", "مقارنة SUARL وSARL وSA", "actionnaires capital minimum appel public épargne 1000 5000 50000 مساهمين"],
+    ["etapes", "Étapes, délais et coûts de création", "مراحل وآجال وكلفة البعث", "rne dénomination statuts banque matricule fiscal cnss jort apii المعرف الجبائي السجل الوطني الضمان الاجتماعي"],
+    ["label", "Label Startup : conditions et procédure", "علامة المؤسسة الناشئة: الشروط والإجراءات", "startup act pré-label portail 100 session 8 ans 30 mdt 15 mdt العلامة"],
+    ["avantages", "Les 16 avantages d'une startup labellisée", "الامتيازات الـ16", "congé bourse sivp exonération oca sotugar marchés publics carte technologique devises homologation douane امتيازات منحة"],
+    ["brevet", "Le brevet d'invention", "براءة الاختراع", "nouveauté activité inventive application industrielle logiciel exclusions pièces dépôt الجدة اختراع"],
+    ["calculateur", "Calculateur de coûts d'un brevet", "حاسبة كلفة البراءة", "redevance annuité revendications priorité 167,600 tnd معلوم كلفة"],
+    ["innorpi", "INNORPI et dépôt en ligne", "INNORPI والإيداع عن بعد", "e-filing antériorité propriété industrielle contact المعهد الوطني للمواصفات والملكية الصناعية"],
+    ["droit", "Droit et éthique", "القانون والأخلاقيات", "définition loi sanction universel publié morale أخلاق"],
+    ["loi", "Loi n° 2000-84 relative aux brevets", "القانون عدد 84 لسنة 2000", "contrefaçon licence obligatoire déchéance nullité recours salariés تقليد رخصة"],
+    ["carte", "Carte mentale", "الخريطة الذهنية", "résumé schéma vue d'ensemble خريطة"],
+    ["faq", "Questions fréquentes", "الأسئلة الشائعة", "faq suarl sarl logiciel brevetable durée rne أسئلة"],
+    ["apropos", "À propos du projet", "حول المشروع", "objectifs méthode limites مشروع"],
+    ["sources", "Sources officielles", "المصادر الرسمية", "startup.gov.tn innorpi iort liens مصادر"]
+  ];
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  var q = $("#q"), resEl = $("#results");
+  function hideResults() { resEl.hidden = true; }
+  function search() {
+    var v = norm(q.value.trim());
+    if (v.length < 2) { hideResults(); return; }
+    var hits = IDX.filter(function (e) { return norm(e[1] + " " + e[2] + " " + e[3]).indexOf(v) !== -1; }).slice(0, 7);
+    resEl.innerHTML = hits.length
+      ? hits.map(function (e) { return '<li><a href="#' + e[0] + '">' + (L === "ar" ? e[2] : e[1]) + "</a></li>"; }).join("")
+      : '<li class="none">' + t("Aucun résultat", "لا توجد نتائج") + "</li>";
+    resEl.hidden = false;
+    $$("a", resEl).forEach(function (a) { a.addEventListener("click", function () { q.value = ""; hideResults(); }); });
+  }
+  q.addEventListener("input", search);
+  q.addEventListener("click", function (e) { e.stopPropagation(); });
+  resEl.addEventListener("click", function (e) { e.stopPropagation(); });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { var a = $("a", resEl); if (a) { location.hash = a.getAttribute("href"); q.value = ""; hideResults(); } }
+  });
+
+  /* ---------- Rendu global et bascule de langue ---------- */
+  function renderAll() {
+    applyStatic();
+    renderMap(); renderAdv();
+    renderDetails("#loi-list", LOI); renderDetails("#faq-list", FAQ);
+    diagnose(); calc();
+    if (!resEl.hidden) search();
+  }
+  $("#langbtn").addEventListener("click", function () { L = L === "ar" ? "fr" : "ar"; save(); renderAll(); });
+  $("#reset").addEventListener("click", function () {
+    var l = L; S = JSON.parse(JSON.stringify(DEF)); writeForm(); save(); diagnose(); calc();
+    L = l;
+  });
+
+  L = lang0 === "ar" ? "ar" : "fr";
+  writeForm();
+  renderAll();
+})();
+
+/* ===== Animations et effets (couche ajoutée, indépendante de la logique du site) ===== */
+(function () {
+  var d = document, root = d.documentElement;
+  var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var HAS_IO = "IntersectionObserver" in window;
+  var $ = function (s, r) { return (r || d).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
+  var isAr = function () { return root.lang === "ar"; };
+
+  /* Barre de progression, bouton retour en haut, ombre du menu collant */
+  var sbar = $("#sbar i"), totop = $("#totop"), mbar = $("#menubar"), ticking = false;
+  function onScroll() {
+    ticking = false;
+    var h = root.scrollHeight - window.innerHeight, p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+    sbar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    totop.classList.toggle("show", window.scrollY > 600);
+    mbar.classList.toggle("stuck", window.scrollY > 0 && mbar.getBoundingClientRect().top <= 0);
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+  totop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" }); });
+
+  /* Apparition au défilement */
+  if (!RM && HAS_IO) {
+    root.classList.add("anim");
+    var sel = "main .eyebrow, main h2, main .lead, main .tabs, main .card, main .panel, main .tablewrap, main .mapwrap, main .time li, main .stack, main .note, main .chips, main .hint";
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var e = en.target; e.classList.add("on"); io.unobserve(e);
+        setTimeout(function () { e.classList.remove("rv"); }, 1600 + (parseInt(e.style.getPropertyValue("--i"), 10) || 0) * 70);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    $$(sel).forEach(function (e) {
+      var k = e.parentNode ? Array.prototype.indexOf.call(e.parentNode.children, e) : 0;
+      e.style.setProperty("--i", Math.min(k, 7));
+      e.classList.add("rv");
+      if (e.matches(".panel, .mapwrap, .tablewrap, .stack")) e.classList.add("z");
+      io.observe(e);
+    });
+
+    /* Carte mentale : tracé progressif */
+    var map = $("#map");
+    if (map) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { map.classList.add("play"); o.disconnect(); } }, { threshold: 0.2 }).observe(map);
+
+    /* Compteurs */
+    var cs = $$("[data-count]");
+    cs.forEach(function (c) { c.textContent = "0"; });
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, to = parseInt(el.dataset.count, 10); io2.unobserve(el);
+        setTimeout(function () {
+          var t0 = null;
+          (function step(ts) {
+            if (t0 === null) t0 = ts;
+            var p = Math.min(1, (ts - t0) / 1500);
+            el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(step);
+          })(performance.now());
+        }, 1100);
+      });
+    }, { threshold: 0.5 });
+    cs.forEach(function (c) { io2.observe(c); });
+  }
+
+  /* Inclinaison des cartes et halo du hero (souris seulement) */
+  if (!RM && window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var cur = null;
+    d.addEventListener("pointermove", function (e) {
+      var c = e.target.closest ? e.target.closest(".card") : null;
+      if (cur && cur !== c) { cur.style.transform = ""; cur = null; }
+      if (!c || c.classList.contains("rv")) return;
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.transform = "perspective(800px) rotateX(" + (-y * 6).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateY(-6px)";
+      cur = c;
+    });
+    root.addEventListener("mouseleave", function () { if (cur) { cur.style.transform = ""; cur = null; } });
+    var hero = $(".hero");
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", (e.clientX - r.left) + "px"); hero.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  }
+
+  /* Diagnostic : la forme proposée « rebondit » quand elle change */
+  var out = $("#diag-out"), lastForm = "";
+  if (out && !RM && "MutationObserver" in window) {
+    new MutationObserver(function () {
+      var b = $(".bigform", out);
+      if (b && b.textContent !== lastForm) { lastForm = b.textContent; b.classList.add("swap"); }
+    }).observe(out, { childList: true });
+  }
+
+  /* Confettis et message quand toute la checklist est cochée */
+  function confetti() {
+    if (RM) return;
+    var cv = d.createElement("canvas"); cv.className = "confetti"; cv.width = window.innerWidth; cv.height = window.innerHeight; d.body.appendChild(cv);
+    var g = cv.getContext("2d"), cols = ["#FFB020", "#2457F5", "#19C3A6", "#FF7A66", "#6D3FD6"], ps = [], i;
+    for (i = 0; i < 150; i++) ps.push({ x: cv.width / 2 + (Math.random() - 0.5) * 220, y: cv.height * 0.68, vx: (Math.random() - 0.5) * 17, vy: -Math.random() * 17 - 6, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: cols[i % cols.length] });
+    var t0 = performance.now();
+    (function f(now) {
+      var el = now - t0;
+      g.clearRect(0, 0, cv.width, cv.height);
+      ps.forEach(function (p) {
+        p.vy += 0.36; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.globalAlpha = Math.max(0, 1 - el / 2800); g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore();
+      });
+      if (el < 2800) requestAnimationFrame(f); else cv.remove();
+    })(t0);
+  }
+  function toast(msg) {
+    var t = d.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; d.body.appendChild(t);
+    setTimeout(function () { t.classList.add("out"); }, 2600); setTimeout(function () { t.remove(); }, 3300);
+  }
+  if (out) out.addEventListener("change", function (e) {
+    if (!e.target.matches || !e.target.matches(".check input")) return;
+    var all = $$(".check input", out);
+    if (all.length && all.every(function (c) { return c.checked; })) {
+      confetti();
+      toast(isAr() ? "أحسنت! أنهيت كل المهام 🎉" : "Bravo ! Checklist complète 🎉");
+    }
+  });
+})();
+</script>
+
+</body></html>
